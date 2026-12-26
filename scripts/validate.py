@@ -806,6 +806,15 @@ def check_restricted_docs(rep: Report) -> None:
                 # назвать ограничение, а назвать перестал
                 rep.fail("лицензии", f"{doc}: нет ни одной строки таблицы про «{kind}» — "
                                      f"раздел ограничений из документа исчез")
+    # Оговорка о 117 навыках: 86 без кода, 65 из них ссылаются на отсутствующие скрипты, 23 с MIT в YAML.
+    for doc in docs:
+        path = os.path.join(ROOT, doc)
+        if not os.path.isfile(path):
+            continue
+        text = open(path, encoding="utf-8").read()
+        for num in ("86", "65", "23"):
+            if not re.search(rf"(?<![\d.]){num}(?!\d)", text):
+                rep.fail("лицензии", f"{doc}: нет оговорки о {num} навыках с проприетарной шапкой")
     notice_path = os.path.join(ROOT, "NOTICE.md")
     notice = open(notice_path, encoding="utf-8").read() if os.path.isfile(notice_path) else ""
     for kind, names in named.items():

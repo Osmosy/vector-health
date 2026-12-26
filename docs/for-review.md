@@ -1,17 +1,17 @@
 # Что проверить повторно (для внешней проверки)
 
-Коммит: `0c69449`. Хеши ниже — sha256 файлов в этом коммите: если присланный архив совпадает по ним, значит он не из кеша.
+Коммит: `7b000df`. Хеши ниже — sha256 файлов в этом коммите: если присланный архив совпадает по ним, значит он не из кеша.
 
 ## Файлы
 
 | Файл | Байт | sha256 |
 |---|---|---|
-| `README.md` | 26455 | `30dcf25f6c4d463d…` |
-| `NOTICE.md` | 15142 | `b431eb8fb72e27a8…` |
-| `AGENTS.md` | 9714 | `9940cacf868cd57d…` |
-| `INSTALL.md` | 14399 | `5de72556cc2a6254…` |
-| `agent-description.md` | 6202 | `3fa14f9896e3313c…` |
-| `scripts/validate.py` | 120195 | `04e8bdc09d8dbec7…` |
+| `README.md` | 27067 | `19bdeb818fa548b4…` |
+| `NOTICE.md` | 16332 | `1b4761c5d9291329…` |
+| `AGENTS.md` | 10326 | `0424b3e5d2e80b06…` |
+| `INSTALL.md` | 15011 | `d38fbcca2f83b03a…` |
+| `agent-description.md` | 6814 | `920b8551986e802c…` |
+| `scripts/validate.py` | 120780 | `4ecc28db1d73126c…` |
 | `scripts/build_stats.py` | 14643 | `f3d3a46654a9137f…` |
 | `scripts/stats.json` | 5773 | `460a756a804ed2f3…` |
 | `scripts/broken_refs.py` | 44515 | `3c8eded9866123f6…` |
