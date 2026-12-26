@@ -1,6 +1,6 @@
 # vector-health — часть экосистемы Vector
 
-Библиотека медицинских и биомедицинских навыков: 1542 навыка из четырёх
+Библиотека медицинских и биомедицинских навыков: 1541 навык из четырёх
 открытых коллекций (OpenClaw-Medical-Skills, AIPOCH medical-research-skills,
 openmed, Aperivue medsci-skills) плюс четыре собственных. Дедупликация по именам,
 единая структура `skills/<имя>/SKILL.md`, карта происхождения по каждому навыку.
@@ -19,7 +19,7 @@ openmed, Aperivue medsci-skills) плюс четыре собственных. �
 ## Для агентов
 
 - Читай сначала `README.md`, для установки — `INSTALL.md`
-- Навыки — `skills/<имя>/SKILL.md` (1542; вендоренные наборы с атрибуцией в `NOTICE.md`)
+- Навыки — `skills/<имя>/SKILL.md` (1541; вендоренные наборы с атрибуцией в `NOTICE.md`)
 - Каталог для поиска — `skills-index.json` (имя, путь, описание)
 - Четыре собственных навыка — `skills/dicom-vlm-analysis`, `skills/atrial-fibrillation-treatment`, `skills/anamnesis-interview`,
   `skills/abdominal-ct-findings`
@@ -37,11 +37,11 @@ openmed, Aperivue medsci-skills) плюс четыре собственных. �
 
 | Что | Сколько |
 |-----|---------|
-| Навыки | 1542 (`skills/`), из них 1538 из четырёх сторонних коллекций |
+| Навыки | 1541 (`skills/`), из них 1537 из четырёх сторонних коллекций |
 | Навыки верхнего уровня | 1513 каталогов |
 | Вложенные навыки | 28 (внутри каталогов-контейнеров апстримов) |
 | Собственные навыки | 4 (`dicom-vlm-analysis`, `atrial-fibrillation-treatment`, `abdominal-ct-findings`, `anamnesis-interview`) |
-| Скрипты | 22 (`scripts/`: 13 .py, 2 установщик, 7 JSON, включая `stats.json`) |
+| Скрипты | 23 (`scripts/`: 13 .py, 2 установщик, 8 JSON, включая `stats.json`) |
 | Тесты | 3 файла (`tests/`: `test_scripts.py`, `run_offline.py` — прогон без сети, `mutation_check.py` — 8 мутаций) |
 | Диаграмма | 1 живая (`docs/vector-health.architecture.html`) |
 
@@ -64,7 +64,7 @@ MIT репозитория покрывает **собственный вкла�
 
 ## Источник и лицензии
 
-Собственный вклад (сборка, скрипты, документация, три навыка) — MIT (© Osmosy).
+Собственный вклад (сборка, скрипты, документация, четыре навыка) — MIT (© Osmosy).
 Вендоренные навыки сохраняют лицензии источников: MIT (OpenClaw-Medical-Skills,
 AIPOCH, Aperivue) и Apache-2.0 (openmed). Полные тексты лицензий —
 `THIRD_PARTY_LICENSES/`, сводка и оговорки — `NOTICE.md`.

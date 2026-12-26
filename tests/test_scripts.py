@@ -125,6 +125,21 @@ check("тяжёлые архивы отсекаются", su.is_excluded("skills
 check("обычный reference не отсекается", not su.is_excluded("skills/x/references/api.md"))
 check("SKILL.md не отсекается", not su.is_excluded("skills/x/SKILL.md"))
 
+check("список исключённых: drug-interaction-checker помечен", su.is_skill_excluded("drug-interaction-checker"))
+# plan() не должен предлагать вернуть исключённый навык как новый
+_saved = (su.head_of, su.blob_map, su.blob_sizes, su.assembled_ref)
+try:
+    su.head_of = lambda repo: "HEAD"
+    su.blob_map = lambda repo, ref: {"scientific-skills/drug-interaction-checker/SKILL.md": "deadbeef"}
+    su.blob_sizes = lambda repo, ref: {"scientific-skills/drug-interaction-checker/SKILL.md": 100}
+    su.assembled_ref = lambda repo: "BASE"
+    _plan = su.plan("aipoch", su.SOURCES["aipoch"], {})
+finally:
+    su.head_of, su.blob_map, su.blob_sizes, su.assembled_ref = _saved
+check("исключённый навык не попадает в план синхронизации",
+      all(item[0] != "drug-interaction-checker" for item in _plan["create"] + [(n, r) for n, r, _, _ in _plan["update"]]),
+      str(_plan["create"][:3]))
+
 print("\n=== 6. Карта происхождения: полна и без выдуманных источников ===")
 origin = json.load(open(os.path.join(ROOT, "scripts", "upstream-origin.json"), encoding="utf-8"))["origin"]
 known = set(su.SOURCES) | {"own"}

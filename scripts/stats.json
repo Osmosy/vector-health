@@ -1,19 +1,19 @@
 {
  "generated_from": "дерево skills/ + scripts/upstream-origin.json + scripts/restricted-licenses.json",
  "generated_by": "scripts/build_stats.py — файл не править руками",
- "total": 1542,
- "top_level": 1514,
+ "total": 1541,
+ "top_level": 1513,
  "nested": 28,
  "by_source_top": {
   "OpenClaw": 777,
-  "aipoch": 600,
+  "aipoch": 599,
   "openmed": 74,
   "Aperivue": 59,
   "own": 4
  },
  "by_source_all": {
   "OpenClaw": 805,
-  "aipoch": 600,
+  "aipoch": 599,
   "openmed": 74,
   "Aperivue": 59,
   "own": 4
@@ -397,8 +397,8 @@
   "py": 13,
   "sh": 2,
   "js": 0,
-  "json": 7,
-  "total": 22
+  "json": 8,
+  "total": 23
  },
  "validate_checks": 30,
  "tests": {

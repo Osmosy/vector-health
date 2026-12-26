@@ -1,7 +1,7 @@
 {
   "project": "vector-health",
-  "generated": "2026-11-08",
-  "total": 1542,
+  "generated": "2026-12-26",
+  "total": 1541,
   "note": "path — каталог навыка относительно skills/. Вложенные навыки (контейнеры вроде spatial-transcriptomics-analysis) включены.",
   "skills": [
     {
@@ -3533,11 +3533,6 @@
       "name": "drug-discovery-search",
       "path": "drug-discovery-search",
       "description": "End-to-end drug discovery platform combining ChEMBL compounds, DrugBank, targets, and FDA labels. Natural language powered by Valyu."
-    },
-    {
-      "name": "drug-interaction-checker",
-      "path": "drug-interaction-checker",
-      "description": "Check for interactions between multiple medications, including severity classification and mechanism explanations."
     },
     {
       "name": "drug-labels-search",

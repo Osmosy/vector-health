@@ -13,7 +13,7 @@
 Что НЕ трогается:
   - коллизии имён: если навык с таким именем в библиотеке пришёл из другого
     источника, апстрим не перезаписывает его молча;
-  - собственные навыки (dicom-vlm-analysis, atrial-fibrillation-treatment, anamnesis-interview);
+  - собственные навыки (abdominal-ct-findings, anamnesis-interview, atrial-fibrillation-treatment, dicom-vlm-analysis);
   - тяжёлые служебные каталоги (evals/, fixtures/, repo/, node_modules/) и
     крупные бинарные датасеты — при сборке они отрезались сознательно.
 
@@ -44,6 +44,20 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, "skills")
 ORIGIN = os.path.join(ROOT, "scripts", "upstream-origin.json")
+EXCLUDED_SKILLS = os.path.join(ROOT, "scripts", "excluded-skills.json")
+
+
+def excluded_skill_names() -> set[str]:
+    """Навыки, сознательно исключённые из библиотеки: синхронизация не должна их возвращать."""
+    try:
+        with open(EXCLUDED_SKILLS, encoding="utf-8") as fh:
+            return {x["skill"] for x in json.load(fh).get("excluded", []) if x.get("skill")}
+    except (OSError, json.JSONDecodeError):
+        return set()
+
+
+def is_skill_excluded(name: str) -> bool:
+    return name in excluded_skill_names()
 
 # Дата сборки библиотеки: апстримы сравниваются с их состоянием на этот момент.
 ASSEMBLED = "2026-08-16"
@@ -399,6 +413,7 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     index = index_by_skill(set(head), local_names | up_skill_names)
 
     update, create, delete = [], [], []
+    excluded_names = excluded_skill_names()
     # Имена всех навыков, уже присутствующих в дереве (включая вложенные): часть
     # навыков апстрима лежит внутри каталогов-контейнеров
     # (spatial-transcriptomics-analysis/bioSkills/…), они вендорены вместе с
@@ -413,7 +428,7 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     #    вспомогательные файлы подтянутся шагом 2.
     for path in sorted(head):
         name = skill_dir_of(path)
-        if not name or is_excluded(path) or name in known_anywhere:
+        if not name or is_excluded(path) or name in excluded_names or name in known_anywhere:
             continue
         create.append((name, "SKILL.md", path, repo))
 
@@ -425,7 +440,7 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
         # источник, в дереве которого нашёлся его SKILL.md
         return name not in origin and upstream_of(name, "SKILL.md", index, roots) is not None
 
-    owned = sorted(n for n in local_names if is_ours(n))
+    owned = sorted(n for n in local_names if is_ours(n) and n not in excluded_names)
     for name in owned:
         local = local_tree(name)
         for rel, sha in sorted(local.items()):
