@@ -1,6 +1,6 @@
 # vector-health — часть экосистемы Vector
 
-Библиотека медицинских и биомедицинских навыков: 1541 навыка из шести
+Библиотека медицинских и биомедицинских навыков: 1541 навык из шести
 открытых коллекций (OpenClaw-Medical-Skills, AIPOCH medical-research-skills,
 bioSkills, openmed, Aperivue medsci-skills, anthropics/knowledge-work-plugins)
 плюс четыре собственных. Дедупликация по именам,

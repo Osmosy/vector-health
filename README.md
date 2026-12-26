@@ -6,7 +6,7 @@
 
 [![Architecture: live](https://img.shields.io/badge/Architecture-live_diagram-4f8ff7.svg)](https://osmosy.github.io/vector-health/docs/vector-health.architecture.html)
 
-**Библиотека медицинских и биомедицинских навыков для AI-агентов — 1541 навыка: четыре открытые коллекции + четыре собственных навыка (один из них несёт таксономию RADAR под Apache-2.0)**
+**Библиотека медицинских и биомедицинских навыков для AI-агентов — 1541 навык: четыре открытые коллекции + четыре собственных навыка (один из них несёт таксономию RADAR под Apache-2.0)**
 
 [![Hermes Agent](https://img.shields.io/badge/Hermes-Agent-blue.svg)](https://github.com/NousResearch/hermes-agent)
 [![Ecosystem: Vector](https://img.shields.io/badge/Ecosystem-Vector-blue.svg)](https://osmosy.github.io/)
@@ -44,7 +44,7 @@
 
 Два навыка `knowledge-synthesis` и `search-strategy` взяты из `anthropics/knowledge-work-plugins` (Apache-2.0, commit `cda82fc`); 415 навыков bioSkills — из `GPTomics/bioSkills` (MIT, commit `76c59dd`).
 
-**1541 навыка** — 1513 каталогов верхнего уровня и 28 вложенных (апстримы держат
+**1541 навык** — 1513 каталогов верхнего уровня и 28 вложенных (апстримы держат
 часть навыков внутри каталогов-контейнеров, например
 `variant-interpretation-acmg/bioSkills/…`). Каталог включает вложенные: у них
 отдельное поле `path`.
@@ -120,7 +120,7 @@ python3 scripts/validate.py
 
 ```
 vector-health/
-├── skills/                    # 1541 навыка (1513 верхних + 28 вложенных)
+├── skills/                    # 1541 навык (1513 верхних + 28 вложенных)
 │   └── <имя>/SKILL.md         # + references/, scripts/, assets/ (если есть)
 ├── skills-index.json          # каталог для поиска: имя, путь, описание
 ├── scripts/
