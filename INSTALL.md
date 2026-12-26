@@ -106,6 +106,7 @@ python3 scripts/sync_upstreams.py --dry-run   # что изменилось в �
 
 | Задача | Чем |
 |---|---|
+| «Как разобрать файл генома?» | раздел «Работа с геномом» в `AGENTS.md`: анализ ведёт vector-gene, отсюда берутся опрос и углубление |
 | «Есть ли навык под DICOM/радиомику?» | `skills-index.json` или `ls skills \| grep` |
 | «Как читать КТ/МРТ локальной моделью?» | `skills/dicom-vlm-analysis/SKILL.md` (нужны `pydicom`, локальная Ollama и модель `medgemma:4b` — см. раздел ниже) |
 | «Мета-анализ: как считать?» | `skills/meta-analysis/SKILL.md` + `references/` (4 скрипта лежат в корне репозитория-источника, а не в каталоге навыка — ссылки и способ взять файл в `docs/broken-refs.md`) |

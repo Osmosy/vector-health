@@ -70,6 +70,12 @@ check("обычный frontmatter разобран", fm2.get("name") == "x")
 check("битый frontmatter даёт пустой словарь, а не исключение",
       bi.parse_frontmatter("нет фронтматтера вовсе") == {})
 
+_old = {"generated": "2026-01-01", "total": 1, "skills": ["a"]}
+check("дата каталога не меняется без изменений в нём",
+      bi.keep_date({**_old, "generated": "2026-02-02"}, _old)["generated"] == "2026-01-01")
+check("дата каталога обновляется вместе с содержимым",
+      bi.keep_date({**_old, "generated": "2026-02-02", "total": 2}, _old)["generated"] == "2026-02-02")
+
 print("\n=== 2. Каталог: вложенные навыки и полнота ===")
 idx = json.load(open(os.path.join(ROOT, "skills-index.json"), encoding="utf-8"))
 nested = [s for s in idx["skills"] if "/" in s["path"]]

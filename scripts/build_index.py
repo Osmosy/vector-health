@@ -44,6 +44,17 @@ def first_line(value):
     return value.splitlines()[0].strip()
 
 
+def keep_date(new, old):
+    """Дата меняется только вместе с содержимым каталога.
+
+    CI пересобирает каталог и требует нулевой разницы. Пока сюда всегда писалась
+    сегодняшняя дата, проверка падала у любого PR, открытого не в день сборки.
+    """
+    same = {k: v for k, v in new.items() if k != "generated"} == \
+           {k: v for k, v in old.items() if k != "generated"}
+    return {**new, "generated": old["generated"]} if same and old.get("generated") else new
+
+
 skills = []
 errors = []
 for root, dirs, files in os.walk(SKILLS):
@@ -70,7 +81,11 @@ out = {
             "(контейнеры вроде spatial-transcriptomics-analysis) включены.",
     "skills": skills,
 }
-with open(os.path.join(ROOT, "skills-index.json"), "w", encoding="utf-8") as f:
+INDEX = os.path.join(ROOT, "skills-index.json")
+if os.path.isfile(INDEX):
+    with open(INDEX, encoding="utf-8") as f:
+        out = keep_date(out, json.load(f))
+with open(INDEX, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 
 print(f"skills-index.json: {len(skills)} навыков, без описания: {len(errors)}")
