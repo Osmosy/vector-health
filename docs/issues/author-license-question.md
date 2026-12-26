@@ -1,12 +1,12 @@
 # Draft question to the author (not sent)
 
-**To:** FreedomIntelligence/OpenClaw-Medical-Skills (and the author named in the header, MD BABU MIA, PhD)
+**To:** mdbabumiamssm/LLMs-Universal-Life-Science-and-Clinical-Skills- (MD BABU MIA, PhD)
 
 **Subject:** Does the MIT license cover the files that carry the «Universal Biomedical Skills» proprietary header?
 
 Hello,
 
-We are maintaining a vendored medical-skills library and are reviewing the license status of the skills we took from `OpenClaw-Medical-Skills`. Your README declares MIT, but 117 of the skills in our copy still carry a header that says:
+We are maintaining a vendored medical-skills library and are reviewing the license status of the skills we took from your repository. Your repository has an MIT `LICENSE`, but 117 of the skills in our copy still carry a header that says:
 
 > This file is part of the "Universal Biomedical Skills" project. Copyright (c) 2026 MD BABU MIA, PhD. All Rights Reserved. This code is proprietary and confidential.
 
