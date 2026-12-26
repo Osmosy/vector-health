@@ -369,6 +369,21 @@ def check_short_docs(rep: Report) -> None:
         missing = [n for n in own if n not in body]
         if missing:
             rep.fail("документы", f"{doc}: не упомянуты собственные навыки {missing}")
+    # Число своих навыков в README/каталоге: бейдж и слова «три/четыре собственных».
+    readme_path = os.path.join(ROOT, "README.md")
+    if os.path.isfile(readme_path):
+        readme = open(readme_path, encoding="utf-8").read()
+        for num in re.findall(r"Own_skills-(\d+)", readme):
+            if int(num) != len(own):
+                rep.fail("документы", f"README: бейдж Own_skills-{num}, а своих навыков {len(own)}")
+        for doc in ("README.md", "docs/index.html"):
+            path = os.path.join(ROOT, doc)
+            if not os.path.isfile(path):
+                continue
+            body = open(path, encoding="utf-8").read()
+            for word, n in (("один", 1), ("два", 2), ("три", 3), ("четыре", 4)):
+                if n != len(own) and re.search(rf"\b{word}\s+собственн", body, re.I):
+                    rep.fail("документы", f"{doc}: написано «{word} собственных», а своих навыков {len(own)}")
     rep.note(f"документы: AGENTS/INSTALL/agent-description называют ограничения, "
              f"ссылаются на NOTICE и перечисляют {len(own)} собственных навыка")
 

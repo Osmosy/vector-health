@@ -6,13 +6,13 @@
 
 [![Architecture: live](https://img.shields.io/badge/Architecture-live_diagram-4f8ff7.svg)](https://osmosy.github.io/vector-health/docs/vector-health.architecture.html)
 
-**Библиотека медицинских и биомедицинских навыков для AI-агентов — 1542 навыка: четыре открытые коллекции + четыре собственных навыка (один из них несёт таксономию RADAR под Apache-2.0)**
+**Библиотека медицинских и биомедицинских навыков для AI-агентов — 1541 навыка: четыре открытые коллекции + четыре собственных навыка (один из них несёт таксономию RADAR под Apache-2.0)**
 
 [![Hermes Agent](https://img.shields.io/badge/Hermes-Agent-blue.svg)](https://github.com/NousResearch/hermes-agent)
 [![Ecosystem: Vector](https://img.shields.io/badge/Ecosystem-Vector-blue.svg)](https://osmosy.github.io/)
-[![Skills: 1542](https://img.shields.io/badge/Skills-1542-green.svg)](#состав)
+[![Skills: 1541](https://img.shields.io/badge/Skills-1541-green.svg)](#состав)
 [![Sources: 5](https://img.shields.io/badge/Sources-4_collections_+_RADAR-blueviolet.svg)](NOTICE.md)
-[![Own skills: 3](https://img.shields.io/badge/Own_skills-3-orange.svg)](#собственные-навыки)
+[![Own skills: 4](https://img.shields.io/badge/Own_skills-4-orange.svg)](#собственные-навыки)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Документация:** [Установка](INSTALL.md) · [Архитектура (live)](https://osmosy.github.io/vector-health/docs/vector-health.architecture.html) · [Источники и лицензии](NOTICE.md) · [Ограниченные лицензии](NOTICE.md#ограниченные-лицензии-внутри-библиотеки--читать-до-использования) · [Битые ссылки](docs/broken-refs.md) · [Для агентов](AGENTS.md)
@@ -21,8 +21,8 @@
 
 ---
 
-Библиотека медицинских и биомедицинских навыков: 1542 `SKILL.md` из четырёх
-открытых коллекций плюс три собственных навыка. Не программа, не сервис и **не
+Библиотека медицинских и биомедицинских навыков: 1541 `SKILL.md` из четырёх
+открытых коллекций плюс четыре собственных навыка. Не программа, не сервис и **не
 медицинское изделие**: навыки описывают методики — как считать мета-анализ, как
 читать DICOM локальной моделью, как оценить риск смещения.
 
@@ -34,13 +34,13 @@
 | Источник | Верхних | Вложенных | Итого | Фокус | Лицензия |
 |---|---|---|---|---|---|
 | [OpenClaw-Medical-Skills](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills) | 777 | 28 | **805** | биоинформатика, геномика, клинические БД, drug discovery | MIT (заявлена в README, файла нет); внутри 308 навыков — проприетарная шапка |
-| [medical-research-skills](https://github.com/aipoch/medical-research-skills) (AIPOCH) | 600 | — | **600** | evidence, дизайн исследования, анализ, письмо, аудит навыков | MIT |
+| [medical-research-skills](https://github.com/aipoch/medical-research-skills) (AIPOCH) | 599 | — | **599** | evidence, дизайн исследования, анализ, письмо, аудит навыков | MIT |
 | [openmed](https://github.com/maziyarpanahi/openmed) | 74 | — | **74** | клинический NLP, FHIR, деидентификация, HIPAA, ICD-10 | Apache-2.0 |
 | [medsci-skills](https://github.com/Aperivue/medsci-skills) (Aperivue) | 59 | — | **59** | протоколы, статистика, мета-анализ, гранты, imaging | MIT |
 | собственные | 4 | — | **4** | DICOM → локальная vision-модель; тактика при ФП; таксономия находок КТ брюшной полости (RADAR, Apache-2.0); структурированный сбор анамнеза | MIT (текст таксономии — Apache-2.0) |
-| **Итого** | **1514** | **28** | **1542** | | |
+| **Итого** | **1513** | **28** | **1541** | | |
 
-**1542 навыка** — 1514 каталогов верхнего уровня и 28 вложенных (апстримы держат
+**1541 навыка** — 1513 каталогов верхнего уровня и 28 вложенных (апстримы держат
 часть навыков внутри каталогов-контейнеров, например
 `variant-interpretation-acmg/bioSkills/…`). Каталог включает вложенные: у них
 отдельное поле `path`.
@@ -55,7 +55,7 @@ FHIR/интероперабельность · деидентификация и
 ```
 Четыре апстрима ──┐
 OpenClaw  777+28  │
-AIPOCH    600     ├─→ sync_upstreams.py ─→ skills/ (1542)  ─→ агент читает по запросу
+AIPOCH    599     ├─→ sync_upstreams.py ─→ skills/ (1541)  ─→ агент читает по запросу
 openmed    74     │   (идемпотентно:          │
 Aperivue   59     │    повторный запуск = 0)   ├─→ build_index.py ─→ skills-index.json
                   │                           │                      (поиск без загрузки всего)
@@ -65,7 +65,7 @@ Aperivue   59     │    повторный запуск = 0)   ├─→ build_
 Порядок работы с библиотекой:
 
 1. **Найти** навык по каталогу `skills-index.json` (имя, путь, описание) — не
-   грузить 1542 описания в контекст.
+   грузить 1541 описания в контекст.
 2. **Прочитать** `skills/<имя>/SKILL.md` и следовать методике.
 3. **Обновить** при необходимости: `python3 scripts/sync_upstreams.py`.
 4. **Проверить** перед коммитом: `python3 scripts/validate.py`.
@@ -93,7 +93,7 @@ cp -r skills/dicom-vlm-analysis ~/.hermes/skills/
 python3 scripts/validate.py
 ```
 
-Ставить все 1542 сразу не нужно: каталог существует ровно затем, чтобы брать по
+Ставить все 1541 сразу не нужно: каталог существует ровно затем, чтобы брать по
 надобности.
 
 ## Собственные навыки
@@ -106,19 +106,22 @@ python3 scripts/validate.py
 - **`abdominal-ct-findings`** — таксономия находок КТ брюшной полости:
   146 находок × 18 анатомических структур на русском, английском и китайском (источник — открытая
   модель RADAR), плюс методика честного замера качества модели на внешнем тесте.
+- **`anamnesis-interview`** — структурированный сбор анамнеза перед приёмом: СТОП-протокол,
+  блок препаратов и беременности.
 
-Эти три навыка можно править напрямую — синхронизация их не трогает.
+Эти четыре навыка можно править напрямую — синхронизация их не трогает.
 
 ## Структура репозитория
 
 ```
 vector-health/
-├── skills/                    # 1542 навыка (1514 верхних + 28 вложенных)
+├── skills/                    # 1541 навыка (1513 верхних + 28 вложенных)
 │   └── <имя>/SKILL.md         # + references/, scripts/, assets/ (если есть)
 ├── skills-index.json          # каталог для поиска: имя, путь, описание
 ├── scripts/
 │   ├── refs.py                # разбор ссылок на файлы (общий для трёх скриптов)
 │   ├── exclusions.py         # служебный ли файл — единственное определение правил
+│   ├── excluded-skills.json  # исключённые навыки и причина: sync не возвращает их
 │   ├── name-duplicates.json    # пары идентичных навыков (проверяются валидатором)
 │   ├── sibling-copies.json     # копии общих файлов апстрима: пары «получатель → владелец»
 │   ├── stats.json             # счётчики из дерева: единый источник чисел для документов
@@ -232,7 +235,7 @@ vector-health/
 
 ## Лицензии
 
-Собственный вклад (сборка, скрипты, документация, три навыка) — **MIT** (© 2026
+Собственный вклад (сборка, скрипты, документация, четыре навыка) — **MIT** (© 2026
 Osmosy). Вендоренные навыки сохраняют лицензии источников: MIT (OpenClaw,
 AIPOCH, Aperivue) и Apache-2.0 (openmed). Пятый источник данных — таксономия
 RADAR (Alibaba DAMO) в навыке `abdominal-ct-findings`: код проекта под
