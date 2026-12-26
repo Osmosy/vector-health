@@ -10,7 +10,7 @@
 |---|---|---|---|
 | [FreedomIntelligence/OpenClaw-Medical-Skills](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills) | MIT (заявлена в README, файла `LICENSE` в корне нет) | `skills/` — 388 навыков (384 верхних + 4 вложенных): биоинформатика, геномика, клинические БД, drug discovery | тексты байт-в-байт; 117 навыков с проприетарной шапкой |
 | [aipoch/medical-research-skills](https://github.com/aipoch/medical-research-skills) | MIT (© AIPOCH) | `skills/` — 599 навыков: evidence, дизайн исследования, анализ, письмо, аудит навыков | тексты байт-в-байт |
-| [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills) | MIT (© GPTomics) | `skills/` — 415 навыков (391 верхний + 24 вложенных): выравнивание, варианты, RNA-seq, scRNA-seq, метагеномика | оригиналы из commit `76c59dd`; 189 навыков с чужой шапкой заменены |
+| [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills) | MIT (© GPTomics) | `skills/` — 415 навыков (391 верхний + 24 вложенных): выравнивание, варианты, RNA-seq, scRNA-seq, метагеномика | 189 навыков из commit `76c59dd`, 226 — из `432be21`; 189 с чужой шапкой заменены |
 | [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | Apache-2.0 | `skills/` — 74 навыка: клинический NLP, FHIR, деидентификация, HIPAA, ICD-10 | тексты байт-в-байт |
 | [Aperivue/medsci-skills](https://github.com/Aperivue/medsci-skills) | MIT (© Aperivue) | `skills/` — 59 навыков: протоколы, статистика, мета-анализ, гранты, imaging | тексты байт-в-байт |
 | knowledge-work-plugins | Apache-2.0 | `enterprise-search/skills/` — 2 навыка: `knowledge-synthesis`, `search-strategy` | оригиналы из commit `cda82fc`; локальные копии с чужой шапкой заменены |
@@ -26,8 +26,9 @@
 
 ## bioSkills (GPTomics) и anthropics/knowledge-work-plugins
 
-415 навыков `GPTomics/bioSkills` заменены оригиналами из закреплённого коммита
-`76c59dd45294fb40917a18f7d04612ad868c3a47`; 189 из них несли проприетарную шапку
+415 навыков `GPTomics/bioSkills` заменены оригиналами: 189 — из коммита
+`76c59dd45294fb40917a18f7d04612ad868c3a47`, 226 — из `432be21b770fb8be5ca4fa49ebb05f4576a2bb33`
+(эти 226 не менялись); 189 из них несли проприетарную шапку
 «Universal Biomedical Skills» и теперь её не несут. Сверка `check_bioskills.py`
 даёт 414 из 415 совпавших навыков; расхождение — `bio-basecalling` (различие
 текста `SKILL.md`, зафиксировано в отчёте). Два навыка

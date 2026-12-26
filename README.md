@@ -42,7 +42,7 @@
 | собственные | 4 | — | **4** | DICOM → локальная vision-модель; тактика при ФП; таксономия находок КТ брюшной полости (RADAR, Apache-2.0); структурированный сбор анамнеза | MIT (текст таксономии — Apache-2.0) |
 | **Итого** | **1513** | **28** | **1541** | | |
 
-Два навыка `knowledge-synthesis` и `search-strategy` взяты из `anthropics/knowledge-work-plugins` (Apache-2.0, commit `cda82fc`); 415 навыков bioSkills — из `GPTomics/bioSkills` (MIT, commit `76c59dd`).
+Два навыка `knowledge-synthesis` и `search-strategy` взяты из `anthropics/knowledge-work-plugins` (Apache-2.0, commit `cda82fc`); 415 навыков bioSkills — из `GPTomics/bioSkills` (MIT: 189 из `76c59dd`, 226 из `432be21`).
 
 **1541 навык** — 1513 каталогов верхнего уровня и 28 вложенных (апстримы держат
 часть навыков внутри каталогов-контейнеров, например
@@ -127,7 +127,8 @@ vector-health/
 │   ├── refs.py                # разбор ссылок на файлы (общий для трёх скриптов)
 │   ├── exclusions.py         # служебный ли файл — единственное определение правил
 │   ├── excluded-skills.json  # исключённые навыки и причина: sync не возвращает их
-│   ├── bioskills-map.tsv     # карта 415 навыков bioSkills → пути апстрима (commit 76c59dd)
+│   ├── bioskills-map.tsv     # карта 415 навыков bioSkills → пути и коммиты апстрима
+│   ├── anthropics-map.tsv    # карта 2 навыков anthropics → пути и коммит cda82fc
 │   ├── name-duplicates.json    # пары идентичных навыков (проверяются валидатором)
 │   ├── sibling-copies.json     # копии общих файлов апстрима: пары «получатель → владелец»
 │   ├── stats.json             # счётчики из дерева: единый источник чисел для документов
