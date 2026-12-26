@@ -45,6 +45,8 @@ SOURCES = {
     "aipoch": ("aipoch/medical-research-skills", "aipoch-medical-research-skills-MIT.txt"),
     "openmed": ("maziyarpanahi/openmed", "maziyarpanahi-openmed-APACHE-2.0.txt"),
     "Aperivue": ("Aperivue/medsci-skills", "aperivue-medsci-skills-MIT.txt"),
+    "bioSkills": ("GPTomics/bioSkills", "GPTomics-bioSkills-MIT.txt"),
+    "anthropics": ("anthropics/knowledge-work-plugins", "Anthropic-knowledge-work-plugins-APACHE-2.0.txt"),
     # RADAR — не коллекция навыков, а источник таксономии в собственном навыке
     # abdominal-ct-findings. Лицензия только на код (Apache-2.0); веса модели
     # распространяются под CC BY-NC-SA 4.0 и в репозиторий не берутся.
@@ -364,8 +366,9 @@ def check_short_docs(rep: Report) -> None:
         body = open(path, encoding="utf-8").read()
         if "NOTICE.md" not in body:
             rep.fail("документы", f"{doc}: нет ссылки на NOTICE.md (канонический раздел лицензий)")
-        if "308" not in body:
-            rep.fail("документы", f"{doc}: не названо ограничение (308 проприетарных навыков)")
+        hat = stats.get("restricted", {}).get("proprietary_hat")
+        if str(hat) not in body:
+            rep.fail("документы", f"{doc}: не названо ограничение ({hat} проприетарных навыков)")
         missing = [n for n in own if n not in body]
         if missing:
             rep.fail("документы", f"{doc}: не упомянуты собственные навыки {missing}")
@@ -875,7 +878,7 @@ def check_origin_map(rep: Report) -> None:
                                   f"напр. {missing[:3]} — пересобери: "
                                   f"python3 scripts/sync_upstreams.py --build-origin")
     unknown = [p for p, v in origin.items() if v not in ("own", "OpenClaw", "aipoch",
-                                                         "Aperivue", "openmed")]
+                                                         "Aperivue", "openmed", "bioSkills", "anthropics")]
     if unknown:
         rep.fail("происхождение", f"в карте источники вне списка: {sorted(set(unknown))[:3]}")
     rep.note(f"происхождение: {len(paths)} навыков, у всех есть источник "

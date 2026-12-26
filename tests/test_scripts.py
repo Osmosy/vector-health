@@ -140,6 +140,28 @@ check("исключённый навык не попадает в план си�
       all(item[0] != "drug-interaction-checker" for item in _plan["create"] + [(n, r) for n, r, _, _ in _plan["update"]]),
       str(_plan["create"][:3]))
 
+# Карта bioSkills/anthropics: только навыки из карты, новые не добавляются; повторный план — нуль.
+_origin_map = json.load(open(os.path.join(ROOT, "scripts", "upstream-origin.json"), encoding="utf-8"))["origin"]
+_saved_map = (su.blob_map, su.blob_sizes)
+try:
+    for _label in ("bioSkills", "anthropics"):
+        _mapping = su.load_source_map(su.SOURCES[_label]["map"])
+        def _fake_map(repo, ref, mapping=_mapping):
+            tree = {"extra/new-skill/SKILL.md": "deadbeef"}
+            for _name, _meta in mapping.items():
+                if _meta["commit"] == ref:
+                    for _rel, _sha in su.local_tree(_name).items():
+                        tree[f"{_meta['dir']}/{_rel}"] = _sha
+            return tree
+        su.blob_map = _fake_map
+        su.blob_sizes = lambda repo, ref, fm=_fake_map: {p: 0 for p in fm(repo, ref)}
+        _mp = su.plan(_label, su.SOURCES[_label], _origin_map)
+        check(f"{_label}: план не добавляет новые навыки", _mp["create"] == [], str(_mp["create"][:3]))
+        check(f"{_label}: повторный план даёт ноль изменений",
+              _mp["update"] == [] and _mp["delete"] == [], f"{len(_mp['update'])}/{len(_mp['delete'])}")
+finally:
+    su.blob_map, su.blob_sizes = _saved_map
+
 print("\n=== 6. Карта происхождения: полна и без выдуманных источников ===")
 origin = json.load(open(os.path.join(ROOT, "scripts", "upstream-origin.json"), encoding="utf-8"))["origin"]
 known = set(su.SOURCES) | {"own"}
@@ -395,7 +417,7 @@ check("в навыке нет года испытания без PMID", not nake
 for doc in ("AGENTS.md", "INSTALL.md", "agent-description.md"):
     body = open(os.path.join(ROOT, doc), encoding="utf-8").read()
     check(f"{doc}: ссылается на NOTICE и называет ограничение",
-          "NOTICE.md" in body and "308" in body)
+          "NOTICE.md" in body and "117" in body)
 
 print("\n=== 15. Сверка диаграммы: HTML воспроизводится из спецификации ===")
 # Сравнение нормализует версию рендерера: она вписывается в артефакт, и локальная
@@ -484,7 +506,7 @@ nc = stats2["restricted_skills"]["non_commercial"]
 check("ограничения: NC == 2 и это varCADD-пара",
       len(nc) == 2 and all("cadd" in n.lower() for n in nc), str(nc))
 prop_list = stats2["restricted_skills"]["proprietary_hat"]
-check("ограничения: проприетарных 308", len(prop_list) == 308, str(len(prop_list)))
+check("ограничения: проприетарных 117", len(prop_list) == 117, str(len(prop_list)))
 
 # шесть документов обязаны называть числа в строке про ограничение
 for doc in ("README.md", "NOTICE.md", "AGENTS.md", "INSTALL.md", "agent-description.md",
@@ -787,7 +809,7 @@ r_prose = run([sys.executable, "-B", "scripts/validate.py"])
 check("валидатор с проверкой прозы проходит", r_prose.returncode == 0,
       (r_prose.stdout or "")[-200:])
 readme_p = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
-check("на ASCII-схеме у OpenClaw показаны вложенные", "777+28" in readme_p)
+check("на ASCII-схеме у OpenClaw показаны вложенные", "384+4" in readme_p)
 check("в лицензиях назван RADAR и его лицензия весов",
       "RADAR" in readme_p[readme_p.find("## Лицензии"):] and "CC BY-NC-SA" in readme_p)
 check("нет двусмысленного «и их -official варианты»",
@@ -824,7 +846,7 @@ r_fix = subprocess.run([sys.executable, "-B", "scripts/broken_refs.py", "--no-re
                        cwd=ROOT, capture_output=True, text=True,
                        env={**os.environ, "VH_OFFLINE": "1", "VH_UPSTREAM_TREES": fixture})
 check("числа классификации из фикстуры совпадают с сетевым прогоном",
-      "унаследовано: 227" in (r_fix.stdout or "") and "в корне источника: 9" in (r_fix.stdout or ""),
+      "унаследовано: 228" in (r_fix.stdout or "") and "в корне источника: 9" in (r_fix.stdout or ""),
       (r_fix.stdout or "")[-300:])
 # VH_UPSTREAM_TREES убираем явно: run_offline.py выставляет её всем подпроцессам,
 # и «офлайн без фикстуры» иначе получает фикстуру по наследству — проверка

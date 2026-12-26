@@ -1,13 +1,3 @@
-# COPYRIGHT NOTICE
-# This file is part of the "Universal Biomedical Skills" project.
-# Copyright (c) 2026 MD BABU MIA, PhD <md.babu.mia@mssm.edu>
-# All Rights Reserved.
-#
-# This code is proprietary and confidential.
-# Unauthorized copying of this file, via any medium is strictly prohibited.
-#
-# Provenance: Authenticated by MD BABU MIA
-
 '''L1-regularized logistic regression for sparse biomarker selection'''
 
 import pandas as pd
@@ -51,5 +41,3 @@ nonzero = coefs[coefs != 0].sort_values(key=abs, ascending=False)
 print(f'\nSelected {len(nonzero)} features with non-zero coefficients:')
 nonzero.to_csv('logistic_biomarkers.csv')
 nonzero.head(20)
-
-__AUTHOR_SIGNATURE__ = "9a7f3c2e-MD-BABU-MIA-2026-MSSM-SECURE"
