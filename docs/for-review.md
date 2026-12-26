@@ -1,13 +1,13 @@
 # Что проверить повторно (для внешней проверки)
 
-Коммит: `9a92263`. Хеши ниже — sha256 файлов в этом коммите: если присланный архив совпадает по ним, значит он не из кеша.
+Коммит: `0c69449`. Хеши ниже — sha256 файлов в этом коммите: если присланный архив совпадает по ним, значит он не из кеша.
 
 ## Файлы
 
 | Файл | Байт | sha256 |
 |---|---|---|
-| `README.md` | 26316 | `7510e0db7b4e03b7…` |
-| `NOTICE.md` | 15059 | `1ed3c102fa323163…` |
+| `README.md` | 26455 | `30dcf25f6c4d463d…` |
+| `NOTICE.md` | 15142 | `b431eb8fb72e27a8…` |
 | `AGENTS.md` | 9714 | `9940cacf868cd57d…` |
 | `INSTALL.md` | 14399 | `5de72556cc2a6254…` |
 | `agent-description.md` | 6202 | `3fa14f9896e3313c…` |
@@ -20,7 +20,7 @@
 | `docs/broken-refs.md` | 49972 | `58df1182969696fa…` |
 | `docs/tree-digest.json` | 513768 | `561883127f02be4d…` |
 | `docs/trials-verified.json` | 4828 | `e2d97fbf98b97664…` |
-| `tests/test_scripts.py` | 64960 | `63f4eeecfaf5b125…` |
+| `tests/test_scripts.py` | 66313 | `28a13a180f32e579…` |
 | `tests/mutation_check.py` | 12660 | `bc5730d8cc8f00b2…` |
 | `tests/run_offline.py` | 2826 | `0650da41909a0490…` |
 | `skills/atrial-fibrillation-treatment/SKILL.md` | 13021 | `a3369865c38266d0…` |
