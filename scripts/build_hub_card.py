@@ -45,7 +45,8 @@ def card_text() -> str:
     collectors = len([k for k in s["by_source_all"] if k not in ("own", "unknown")])
     return (f"Единая медицинская библиотека навыков: {s['total']} "
             f"{_plural(s['total'], 'навык', 'навыка', 'навыков')} "
-            f"({collectors} открытые коллекции + {own} собственных), включая таксономию "
+            f"({collectors} {_plural(collectors, 'открытая коллекция', 'открытые коллекции', 'открытых коллекций')} "
+            f"+ {own} собственных), включая таксономию "
             f"RADAR для КТ брюшной полости.")
 
 

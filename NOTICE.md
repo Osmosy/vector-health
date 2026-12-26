@@ -1,17 +1,19 @@
 # Сторонние компоненты и атрибуция
 
-Репозиторий распространяется под лицензией MIT (см. `LICENSE`). Ниже — четыре
-сторонние коллекции, навыки которых включены в библиотеку. Каждая сохраняет
+Репозиторий распространяется под лицензией MIT (см. `LICENSE`). Ниже — шесть
+сторонних коллекций, навыки которых включены в библиотеку. Каждая сохраняет
 собственную лицензию; полные тексты — в `THIRD_PARTY_LICENSES/`.
 
 ## Что именно взято
 
 | Набор | Лицензия | Взято | Статус |
 |---|---|---|---|
-| [FreedomIntelligence/OpenClaw-Medical-Skills](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills) | MIT (заявлена в README, файла `LICENSE` в корне нет) | `skills/` — 777 навыков: биоинформатика, геномика, клинические БД, drug discovery | тексты байт-в-байт |
-| [aipoch/medical-research-skills](https://github.com/aipoch/medical-research-skills) | MIT (© AIPOCH) | `skills/` — 600 навыков: evidence, дизайн исследования, анализ, письмо, аудит навыков | тексты байт-в-байт |
+| [FreedomIntelligence/OpenClaw-Medical-Skills](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills) | MIT (заявлена в README, файла `LICENSE` в корне нет) | `skills/` — 388 навыков (384 верхних + 4 вложенных): биоинформатика, геномика, клинические БД, drug discovery | тексты байт-в-байт; 117 навыков с проприетарной шапкой |
+| [aipoch/medical-research-skills](https://github.com/aipoch/medical-research-skills) | MIT (© AIPOCH) | `skills/` — 599 навыков: evidence, дизайн исследования, анализ, письмо, аудит навыков | тексты байт-в-байт |
+| [GPTomics/bioSkills](https://github.com/GPTomics/bioSkills) | MIT (© GPTomics) | `skills/` — 415 навыков (391 верхний + 24 вложенных): выравнивание, варианты, RNA-seq, scRNA-seq, метагеномика | оригиналы из commit `76c59dd`; 189 навыков с чужой шапкой заменены |
 | [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) | Apache-2.0 | `skills/` — 74 навыка: клинический NLP, FHIR, деидентификация, HIPAA, ICD-10 | тексты байт-в-байт |
 | [Aperivue/medsci-skills](https://github.com/Aperivue/medsci-skills) | MIT (© Aperivue) | `skills/` — 59 навыков: протоколы, статистика, мета-анализ, гранты, imaging | тексты байт-в-байт |
+| knowledge-work-plugins | Apache-2.0 | `enterprise-search/skills/` — 2 навыка: `knowledge-synthesis`, `search-strategy` | оригиналы из commit `cda82fc`; локальные копии с чужой шапкой заменены |
 | собственные | MIT (© Osmosy) | `skills/dicom-vlm-analysis`, `skills/atrial-fibrillation-treatment`, `skills/abdominal-ct-findings`, `skills/anamnesis-interview` | написаны здесь (таксономия в последнем — из RADAR, см. ниже) |
 | [meklon/llm_anamnesis](https://github.com/meklon/llm_anamnesis) | CC BY 4.0 (© Ivan Gumeniuk) | системный промпт сбора анамнеза v2.1.0 — `skills/anamnesis-interview/references/llm_anamnesis-v2.1.md` | текст байт-в-байт, sha256 в шапке файла; СТОП-протокол и три обязательных блока — наш вклад в SKILL.md |
 | [alibaba-damo-academy/damo-radar](https://github.com/alibaba-damo-academy/damo-radar) | Apache-2.0 (© Alibaba DAMO Academy) | таксономия 146 находок × 18 анатомических структур в `skills/abdominal-ct-findings/references/radar-taxonomy.json` | названия на ZH/EN взяты из `results/RADAR_infer_results_demo.csv` без изменений; переводы на русский — наши |
@@ -20,6 +22,17 @@
 разных коллекциях бывает с разным содержимым, и в библиотеке остаётся одна
 версия. Какая именно — фиксирует карта происхождения
 (`scripts/upstream-origin.json`, сопоставление по blob SHA).
+
+## bioSkills (GPTomics) и anthropics/knowledge-work-plugins
+
+415 навыков `GPTomics/bioSkills` заменены оригиналами из закреплённого коммита
+`76c59dd45294fb40917a18f7d04612ad868c3a47`; 189 из них несли проприетарную шапку
+«Universal Biomedical Skills» и теперь её не несут. Сверка `check_bioskills.py`
+даёт 414 из 415 совпавших навыков; расхождение — `bio-basecalling` (различие
+текста `SKILL.md`, зафиксировано в отчёте). Два навыка
+`anthropics/knowledge-work-plugins` (`knowledge-synthesis`, `search-strategy`)
+заменены оригиналами из `enterprise-search/skills/` коммита `cda82fc`; их
+лицензия — Apache-2.0, текст в `THIRD_PARTY_LICENSES/Anthropic-knowledge-work-plugins-APACHE-2.0.txt`.
 
 ## RADAR (Alibaba DAMO Academy) — только таксономия, не модель
 
@@ -57,11 +70,11 @@ Apache-2.0 покрывает её использование с сохране�
 
 | Что | Навыков | Лицензия | Следствие |
 |---|---|---|---|
-| Навыки с проприетарной шапкой в самом тексте | **308** (280 из OpenClaw + 28 вложенных) | «This code is proprietary and confidential… All Rights Reserved», © 2026 MD BABU MIA, PhD (шапка — из апстрима OpenClaw, не наша правка) | текст прямо запрещает копирование; MIT-статус этих файлов не подтверждён |
+| Навыки с проприетарной шапкой в самом тексте | **117** (113 верхних + 4 вложенных, все из OpenClaw) | «This code is proprietary and confidential… All Rights Reserved», © 2026 MD BABU MIA, PhD (шапка — из апстрима OpenClaw, не наша правка) | текст прямо запрещает копирование; MIT-статус этих файлов не подтверждён |
 | Офисные навыки Anthropic | **9** (`PPTX-Skill`, `docx`, `docx-official`, `pdf`, `pdf-anthropic`, `pptx`, `pptx-official`, `xlsx`, `xlsx-official`) | «© 2025 Anthropic, PBC. All rights reserved» + `LICENSE.txt` рядом, условия — по вашему соглашению с Anthropic | не MIT; использование регулируется договором с Anthropic |
 | Non-Commercial | 2 (`varcadd-pathogenicity`, `variant-interpretation-acmg/varCADD`) | `Non-Commercial` | коммерческое использование запрещено |
 
-**Итого уникальных навыков с ограничениями — 317.** Сумма по видам (308 + 9 + 2 = 319) завышена: два «Non-Commercial» — это один навык `varCADD` в двух местах (`varcadd-pathogenicity` и `variant-interpretation-acmg/varCADD`, один и тот же sha), и он же входит в 308 с проприетарной шапкой. Ещё один юридический нюанс: у навыка `deepvariant` вложенная копия (`variant-interpretation-acmg/bioSkills/deepvariant`) несёт проприетарную шапку, а верхняя (`bio-variant-calling-deepvariant`) — нет; обе версии есть в апстриме отдельно, текст не переписывается.
+**Итого уникальных навыков с ограничениями — 126.** Сумма по видам (117 + 9 + 2 = 128) завышена: два «Non-Commercial» — это один навык `varCADD` в двух местах (`varcadd-pathogenicity` и `variant-interpretation-acmg/varCADD`, один и тот же sha), и он же входит в 117 с проприетарной шапкой. Ещё один юридический нюанс: у навыка `deepvariant` вложенная копия (`variant-interpretation-acmg/bioSkills/deepvariant`) несёт проприетарную шапку, а верхняя (`bio-variant-calling-deepvariant`) — нет; обе версии есть в апстриме отдельно, текст не переписывается.
 
 Это расхождение — **свойство апстримов, а не ошибка сборки**: проприетарная шапка
 лежит в файлах OpenClaw-Medical-Skills, который при этом заявляет MIT в README.
@@ -69,16 +82,16 @@ Apache-2.0 покрывает её использование с сохране�
 лицензионной информации), но и не выдаём их за свободные.
 
 **Практический вывод.** Перед коммерческим использованием конкретного навыка
-проверьте его поле `license` и первые строки `SKILL.md`. Для 308 навыков с
+проверьте его поле `license` и первые строки `SKILL.md`. Для 117 навыков с
 проприетарной шапкой считать их MIT нельзя; для офисных навыков Anthropic нужно
 ваше действующее соглашение. Атрибуция ниже верна, но она не отменяет этих
 ограничений.
 
-Откуда эти ограничения: проприетарные шапки — все 308 из OpenClaw; офисные навыки
+Откуда эти ограничения: проприетарные шапки — все 117 из OpenClaw; офисные навыки
 Anthropic — 8 из OpenClaw и 1 из AIPOCH (`PPTX-Skill` — тот самый девятый, который
 не упоминался ни в одном документе, пока внешний аудит не сверил числа);
 Non-Commercial — 2 из OpenClaw. То есть митигация по проприетарным одна на
-источник, а не 308 отдельных историй. Числа считаются из дерева
+источник, а не 117 отдельных историй. Числа считаются из дерева
 (`scripts/build_stats.py`), сверяются валидатором.
 
 ## Чего в репозитории нет и почему

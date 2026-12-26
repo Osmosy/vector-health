@@ -70,6 +70,11 @@ SOURCES = {
                "roots": ["scientific-skills", "awesome-med-research-skills", "skill-auditor"]},
     "Aperivue": {"repo": "Aperivue/medsci-skills", "roots": ["skills"]},
     "openmed": {"repo": "maziyarpanahi/openmed", "roots": ["skills"]},
+    "bioSkills": {"repo": "GPTomics/bioSkills", "roots": ["skills"],
+                  "commit": "76c59dd45294fb40917a18f7d04612ad868c3a47",
+                  "map": "scripts/bioskills-map.tsv"},
+    "anthropics": {"repo": "anthropics/knowledge-work-plugins", "roots": ["enterprise-search/skills"],
+                   "commit": "cda82fc"},
 }
 
 HEAVY_SUFFIX = (".gz", ".tgz", ".bz2", ".xz", ".tar", ".7z")
@@ -404,7 +409,7 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     ли она.
     """
     repo, roots = cfg["repo"], cfg["roots"]
-    head_ref = head_of(repo)
+    head_ref = cfg.get("commit") or head_of(repo)
     head = blob_map(repo, head_ref)
     sizes = blob_sizes(repo, head_ref)
 

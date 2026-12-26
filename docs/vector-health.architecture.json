@@ -48,7 +48,7 @@
       "id": "openclaw",
       "type": "external",
       "label": "OpenClaw Medical",
-      "sublabel": "777 (+28 вложенных)",
+      "sublabel": "384 (+4 вложенных)",
       "pos": [
         40,
         60
@@ -103,6 +103,36 @@
         56
       ],
       "tag": "MIT"
+    },
+    {
+      "id": "bioskills",
+      "type": "external",
+      "label": "bioSkills",
+      "sublabel": "391 (+24 вложенных)",
+      "pos": [
+        40,
+        430
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "tag": "MIT"
+    },
+    {
+      "id": "anthropics",
+      "type": "external",
+      "label": "knowledge-work",
+      "sublabel": "2 навыка",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        160,
+        56
+      ],
+      "tag": "Apache-2.0"
     },
     {
       "id": "sync",
@@ -195,7 +225,7 @@
       "sublabel": "таксономия, не навыки",
       "pos": [
         40,
-        430
+        610
       ],
       "size": [
         160,
@@ -263,6 +293,16 @@
       "to": "skills",
       "label": "таксономия в навык",
       "variant": "dashed"
+    },
+    {
+      "id": "bioskills-sync",
+      "from": "bioskills",
+      "to": "sync"
+    },
+    {
+      "id": "anthropics-sync",
+      "from": "anthropics",
+      "to": "sync"
     }
   ],
   "cards": [
@@ -270,7 +310,7 @@
       "dot": "cyan",
       "title": "Источники",
       "items": [
-        "четыре коллекции навыков + RADAR (таксономия)",
+        "шесть коллекций навыков + RADAR (таксономия)",
         "1537 вендоренных + 4 собственных = 1541",
         "карта происхождения по blob SHA"
       ]

@@ -1,8 +1,9 @@
 # vector-health — часть экосистемы Vector
 
-Библиотека медицинских и биомедицинских навыков: 1541 навыка из четырёх
+Библиотека медицинских и биомедицинских навыков: 1541 навыка из шести
 открытых коллекций (OpenClaw-Medical-Skills, AIPOCH medical-research-skills,
-openmed, Aperivue medsci-skills) плюс четыре собственных. Дедупликация по именам,
+bioSkills, openmed, Aperivue medsci-skills, anthropics/knowledge-work-plugins)
+плюс четыре собственных. Дедупликация по именам,
 единая структура `skills/<имя>/SKILL.md`, карта происхождения по каждому навыку.
 
 Содержание — не программа, а справочники и методики: markdown-навыки и скрипты
@@ -53,10 +54,10 @@ MIT репозитория покрывает **собственный вкла�
 
 | Что | Навыков | Следствие |
 |---|---|---|
-| Проприетарная шапка в тексте навыка («proprietary and confidential… All Rights Reserved», © MD BABU MIA — из апстрима OpenClaw) | 308 | считать MIT нельзя |
+| Проприетарная шапка в тексте навыка («proprietary and confidential… All Rights Reserved», © MD BABU MIA — из апстрима OpenClaw) | 117 | считать MIT нельзя |
 | Офисные навыки Anthropic (`PPTX-Skill`, `docx`, `docx-official`, `pdf`, `pdf-anthropic`, `pptx`, `pptx-official`, `xlsx`, `xlsx-official`) | 9 | «© 2025 Anthropic, PBC. All rights reserved» |
 | `Non-Commercial` | 2 | коммерческое использование запрещено. Это **один навык в двух местах** — `varcadd-pathogenicity` и `variant-interpretation-acmg/varCADD` (одинаковый sha); он же входит в первое ограничение списка |
-| **Итого уникальных навыков с ограничениями** | **317** | сумма по видам (308 + 9 + 2) даёт 319: **два «Non-Commercial» — это один навык** `varCADD` в двух местах (один sha), и он же входит в первое ограничение списка |
+| **Итого уникальных навыков с ограничениями** | **126** | сумма по видам (117 + 9 + 2) даёт 128: **два «Non-Commercial» — это один навык** `varCADD` в двух местах (один sha), и он же входит в первое ограничение списка |
 | Таксономия RADAR в `abdominal-ct-findings` | 1 | текст — Apache-2.0 (ок), но **веса модели — CC BY-NC-SA 4.0** и не берутся |
 
 Перед использованием конкретного навыка проверьте его поле `license` и первые строки

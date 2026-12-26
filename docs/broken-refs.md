@@ -1,6 +1,6 @@
 # Ссылки на файлы внутри навыков: инвентарь
 
-Сгенерировано `scripts/broken_refs.py`. Ссылок на файлы в дереве: 3528; на месте: 3036; битых: 492.
+Сгенерировано `scripts/broken_refs.py`. Ссылок на файлы в дереве: 3527; на месте: 3035; битых: 492.
 
 Битые ссылки — унаследованное свойство апстримов: файла, который навык упоминает, нет ни в их HEAD, ни в истории — он либо не был закоммичен, либо лежал в служебном каталоге, убранном при сборке (`tests/`, `evals/`). Тестовые файлы, на которые навык ССЫЛАЕТСЯ, при этом сохранены — см. `scripts/service_artifacts.py`. Правится не ссылка в чужом тексте, а знание о том, где файл есть.
 
@@ -12,11 +12,11 @@
 | В корне источника | 9 | файл ЕСТЬ в репозитории-источнике, но вне каталога навыка (`scripts/`, `examples/`, `docs/`) — ссылка писалась под их раскладку, где навыки лежат глубже |
 | Путь разошёлся | 11 | файл с таким именем есть в самом навыке, но по другому пути — ссылка не сработает, однако файл у читателя перед глазами (типично: данные лежат в `tests/expected_output/`) |
 | Своя версия в апстриме | 0 | у навыка в апстриме ЕСТЬ файл по этому пути, но он не попал в сборку — свой контент навыка, копия из соседа подошла бы неверно |
-| Общий файл апстрима | 0 | ссылку можно закрыть копией: файл размножен по навыкам апстрима и одинаков у них, `scripts/plant_sibling_files.py` кладёт копию рядом |
-| Файл чужого навыка | 75 | у навыка в апстриме своего файла нет, а найденный — уникальный контент чужого навыка (у `guide.md` — 17 копий и 17 разных версий); копировать его нельзя, текст ссылается на файл соседа |
-| Апстрим не публиковал | 73 | каталог навыка в источнике есть, но подкаталогов в нём нет: `references/`, `scripts/`, `data/` апстрим не выкладывал — файла не было и в момент сборки |
+| Общий файл апстрима | 32 | ссылку можно закрыть копией: файл размножен по навыкам апстрима и одинаков у них, `scripts/plant_sibling_files.py` кладёт копию рядом |
+| Файл чужого навыка | 43 | у навыка в апстриме своего файла нет, а найденный — уникальный контент чужого навыка (у `guide.md` — 17 копий и 17 разных версий); копировать его нельзя, текст ссылается на файл соседа |
+| Апстрим не публиковал | 72 | каталог навыка в источнике есть, но подкаталогов в нём нет: `references/`, `scripts/`, `data/` апстрим не выкладывал — файла не было и в момент сборки |
 | Тяжёлые данные | 2 | файл есть, но это демо-датасет на мегабайты — сознательно не тянем |
-| Унаследованное | 227 | файла нет ни в источнике, ни у соседнего навыка: апстрим его не выложил. Часть таких ссылок описывает РЕЗУЛЬТАТ работы навыка (выходные файлы `data/*.vcf.gz`), и требовать их не нужно — но отличить это автоматически нельзя: признак только в тексте, поэтому файлы остаются здесь, а не выдаются за «создаётся при работе» |
+| Унаследованное | 228 | файла нет ни в источнике, ни у соседнего навыка: апстрим его не выложил. Часть таких ссылок описывает РЕЗУЛЬТАТ работы навыка (выходные файлы `data/*.vcf.gz`), и требовать их не нужно — но отличить это автоматически нельзя: признак только в тексте, поэтому файлы остаются здесь, а не выдаются за «создаётся при работе» |
 
 ## Пример пути в коде (не ссылка)
 
@@ -157,20 +157,14 @@
 | `tooluniverse-drug-repurposing` | `../tooluniverse-sdk/SKILL.md` | SKILL.md |
 | `univariate-multivariable-cox-regression` | `data/analysis_data.rds` | tests/expected_output/data/analysis_data.rds |
 
-## Файл принадлежит другому навыку
+## Общий файл апстрима (одну версию делят ≥3 навыка)
 
 | Навык | Файл | Источник |
 |---|---|---|
 | `academic-norm-review` | `references/guide.md` | meeting-assistant |
-| `analyze-stats` | `references/exemplar_plots/decision_curve.md` | make-figures |
-| `analyze-stats` | `references/exemplar_plots/mrmc_roc.md` | make-figures |
-| `analyze-stats` | `scripts/check_reverse_coding.py` | clean-data |
-| `analyze-stats` | `scripts/check_structural_zero.py` | clean-data |
 | `authorship-credit-gen` | `references/guide.md` | meeting-assistant |
 | `basic-research-design` | `references/prompt_templates.md` | prospero-registration-helper |
 | `buffer-calculator` | `references/troubleshooting.md` | pca-dimensionality-reduction |
-| `calc-sample-size` | `references/templates/sample_size.R` | analyze-stats |
-| `check-reporting` | `references/analysis_guides/burden_decomposition_forecasting.md` | analyze-stats |
 | `citation-chasing-mapping` | `references/audit-reference.md` | nih-biosketch-builder |
 | `citation-chasing-mapping` | `references/guide.md` | meeting-assistant |
 | `citation-chasing-mapping` | `scripts/main.py` | hipaa-compliance-auditor |
@@ -178,28 +172,48 @@
 | `citation-formatter` | `scripts/main.py` | hipaa-compliance-auditor |
 | `citation-network` | `references/README.md` | preprint-surveillance-finder |
 | `clinic-research-design` | `scripts/main.py` | hipaa-compliance-auditor |
-| `clinical-decision-support` | `scripts/generate_schematic.py` | scientific-schematics |
-| `clinical-reports` | `scripts/generate_schematic.py` | scientific-schematics |
 | `code-refactor-for-reproducibility` | `references/guide.md` | meeting-assistant |
-| `cover-letter-generator` | `assets/cover_letter_template.md` | cover-letter-drafter |
 | `cover-letter-generator` | `references/guide.md` | meeting-assistant |
 | `cross-disciplinary-bridge-finder` | `references/guide.md` | meeting-assistant |
-| `diffdock-molecular-docking` | `references/workflows_examples.md` | diffdock |
 | `discussion-section-architect` | `references/guide.md` | meeting-assistant |
 | `fastqc-report-interpreter` | `references/troubleshooting.md` | pca-dimensionality-reduction |
 | `forest-plot-styler` | `scripts/main.py` | hipaa-compliance-auditor |
-| `humanize` | `references/r2r_voice.md` | revise |
-| `humanize` | `scripts/check_aphorism_density.py` | self-review |
-| `humanize` | `scripts/check_emphasis_density.py` | self-review |
-| `humanize` | `scripts/check_paren_spans.py` | self-review |
-| `humanize` | `scripts/check_rhetorical_density.py` | self-review |
-| `hypothesis-generation` | `scripts/generate_schematic.py` | scientific-schematics |
 | `irb-application-assistant` | `references/audit-reference.md` | nih-biosketch-builder |
 | `irb-application-assistant` | `references/guide.md` | meeting-assistant |
 | `irb-application-assistant` | `scripts/main.py` | hipaa-compliance-auditor |
 | `key-takeaways` | `references/guide.md` | meeting-assistant |
 | `literature-management` | `references/examples.md` | open-notebook |
 | `literature-management` | `scripts/requirements.txt` | preprint-surveillance-finder |
+| `pathology-roi-selector` | `scripts/main.py` | hipaa-compliance-auditor |
+| `pdf-processing-pro` | `scripts/extract_text.py` | academic-highlight-generator |
+| `pdf-processor` | `references/examples.md` | open-notebook |
+| `pdf-processor` | `scripts/requirements.txt` | preprint-surveillance-finder |
+| `research-proposal-generator` | `references/prompts.md` | academic-highlight-generator |
+| `sample-size-power-calculator` | `references/audit-reference.md` | nih-biosketch-builder |
+| `sample-size-power-calculator` | `scripts/main.py` | hipaa-compliance-auditor |
+| `survival-analysis-km` | `scripts/main.py` | hipaa-compliance-auditor |
+| `text-format-organizer` | `scripts/init_run.py` | article-format-adjustment |
+
+## Файл принадлежит другому навыку
+
+| Навык | Файл | Источник |
+|---|---|---|
+| `analyze-stats` | `references/exemplar_plots/decision_curve.md` | make-figures |
+| `analyze-stats` | `references/exemplar_plots/mrmc_roc.md` | make-figures |
+| `analyze-stats` | `scripts/check_reverse_coding.py` | clean-data |
+| `analyze-stats` | `scripts/check_structural_zero.py` | clean-data |
+| `calc-sample-size` | `references/templates/sample_size.R` | analyze-stats |
+| `check-reporting` | `references/analysis_guides/burden_decomposition_forecasting.md` | analyze-stats |
+| `clinical-decision-support` | `scripts/generate_schematic.py` | scientific-schematics |
+| `clinical-reports` | `scripts/generate_schematic.py` | scientific-schematics |
+| `cover-letter-generator` | `assets/cover_letter_template.md` | cover-letter-drafter |
+| `diffdock-molecular-docking` | `references/workflows_examples.md` | diffdock |
+| `humanize` | `references/r2r_voice.md` | revise |
+| `humanize` | `scripts/check_aphorism_density.py` | self-review |
+| `humanize` | `scripts/check_emphasis_density.py` | self-review |
+| `humanize` | `scripts/check_paren_spans.py` | self-review |
+| `humanize` | `scripts/check_rhetorical_density.py` | self-review |
+| `hypothesis-generation` | `scripts/generate_schematic.py` | scientific-schematics |
 | `literature-review` | `scripts/generate_schematic.py` | scientific-schematics |
 | `literature-statistics` | `scripts/process_references.py` | format-references-endnote |
 | `meta-manuscript-generator` | `references/writing-guide.md` | nsfc-grant-writer |
@@ -209,27 +223,18 @@
 | `orchestrate` | `scripts/check_xref.py` | manage-refs |
 | `orchestrate` | `scripts/render_pandoc.sh` | manage-refs |
 | `paper-2-web` | `scripts/generate_schematic.py` | scientific-schematics |
-| `pathology-roi-selector` | `scripts/main.py` | hipaa-compliance-auditor |
-| `pdf-processing-pro` | `scripts/extract_text.py` | academic-highlight-generator |
 | `pdf-processing-pro` | `scripts/fill_form.py` | fill-protocol |
-| `pdf-processor` | `references/examples.md` | open-notebook |
-| `pdf-processor` | `scripts/requirements.txt` | preprint-surveillance-finder |
 | `render-pdf-doc` | `scripts/render_pandoc.sh` | manage-refs |
 | `research-grants` | `scripts/compliance_checker.py` | clinical-reports |
 | `research-grants` | `scripts/generate_schematic.py` | scientific-schematics |
 | `research-lookup` | `scripts/generate_schematic.py` | scientific-schematics |
-| `research-proposal-generator` | `references/prompts.md` | academic-highlight-generator |
 | `revise` | `references/ai_patterns.md` | humanize |
 | `revise` | `references/section_guides/step7_1_classical_qc.md` | write-paper |
 | `revise` | `scripts/check_wordcount_cap.py` | sync-submission |
-| `sample-size-power-calculator` | `references/audit-reference.md` | nih-biosketch-builder |
-| `sample-size-power-calculator` | `scripts/main.py` | hipaa-compliance-auditor |
 | `scientific-critical-thinking` | `scripts/generate_schematic.py` | scientific-schematics |
 | `scientific-slides` | `scripts/generate_schematic.py` | scientific-schematics |
 | `scientific-writing` | `scripts/generate_schematic.py` | scientific-schematics |
 | `self-review` | `scripts/check_xref.py` | manage-refs |
-| `survival-analysis-km` | `scripts/main.py` | hipaa-compliance-auditor |
-| `text-format-organizer` | `scripts/init_run.py` | article-format-adjustment |
 | `tooluniverse-gene-enrichment` | `references/common_patterns.md` | cellxgene-census |
 | `tooluniverse-gene-enrichment` | `references/report_template.md` | arxiv-preflight |
 | `treatment-plans` | `scripts/generate_schematic.py` | scientific-schematics |
@@ -298,7 +303,6 @@
 | `rehabilitation-analyzer` | `data/rehabilitation-tracker.json` | OpenClaw |
 | `scientific-manuscript` | `references/journal_templates.md` | OpenClaw |
 | `scientific-manuscript` | `references/statistical_tests.md` | OpenClaw |
-| `search-strategy` | `../../CONNECTORS.md` | OpenClaw |
 | `single-annotation` | `data/analysis_lymph/atac-emb.h5ad` | OpenClaw |
 | `single-annotation` | `data/analysis_lymph/rna-emb.h5ad` | OpenClaw |
 | `single-annotation` | `data/pbmc3k.h5ad` | OpenClaw |
@@ -333,45 +337,45 @@
 | `author-strategy` | `data/corpus_manifest.json` | Aperivue |
 | `baseline-extraction-for-clinical-trials` | `scripts/baseline_extractor.py` | aipoch |
 | `bindcraft` | `../../docs/installation.md` | OpenClaw |
-| `bio-data-visualization-circos-plots` | `data/heatmap.txt` | OpenClaw |
-| `bio-data-visualization-circos-plots` | `data/histogram.txt` | OpenClaw |
-| `bio-data-visualization-circos-plots` | `data/karyotype.human.hg38.txt` | OpenClaw |
-| `bio-data-visualization-circos-plots` | `data/links.txt` | OpenClaw |
-| `bio-data-visualization-circos-plots` | `data/scatter.txt` | OpenClaw |
-| `bio-epidemiological-genomics-amr-surveillance` | `data/genome.fasta` | OpenClaw |
-| `bio-long-read-sequencing-clair3-variants` | `data/reference.fasta` | OpenClaw |
-| `bio-long-read-sequencing-clair3-variants` | `data/sample.bam` | OpenClaw |
-| `bio-long-read-sequencing-isoseq-analysis` | `data/clustered.bam` | OpenClaw |
-| `bio-long-read-sequencing-isoseq-analysis` | `data/refined.bam` | OpenClaw |
-| `bio-read-qc-quality-reports` | `data/multiqc_fastqc.txt` | OpenClaw |
-| `bio-read-qc-quality-reports` | `data/multiqc_general_stats.txt` | OpenClaw |
-| `bio-reporting-jupyter-reports` | `data/counts.csv` | OpenClaw |
+| `bio-data-visualization-circos-plots` | `data/heatmap.txt` | bioSkills |
+| `bio-data-visualization-circos-plots` | `data/histogram.txt` | bioSkills |
+| `bio-data-visualization-circos-plots` | `data/karyotype.human.hg38.txt` | bioSkills |
+| `bio-data-visualization-circos-plots` | `data/links.txt` | bioSkills |
+| `bio-data-visualization-circos-plots` | `data/scatter.txt` | bioSkills |
+| `bio-epidemiological-genomics-amr-surveillance` | `data/genome.fasta` | bioSkills |
+| `bio-long-read-sequencing-clair3-variants` | `data/reference.fasta` | bioSkills |
+| `bio-long-read-sequencing-clair3-variants` | `data/sample.bam` | bioSkills |
+| `bio-long-read-sequencing-isoseq-analysis` | `data/clustered.bam` | bioSkills |
+| `bio-long-read-sequencing-isoseq-analysis` | `data/refined.bam` | bioSkills |
+| `bio-read-qc-quality-reports` | `data/multiqc_fastqc.txt` | bioSkills |
+| `bio-read-qc-quality-reports` | `data/multiqc_general_stats.txt` | bioSkills |
+| `bio-reporting-jupyter-reports` | `data/counts.csv` | bioSkills |
 | `bio-research-tools-biomarker-signature-studio` | `data/expression.csv` | OpenClaw |
 | `bio-research-tools-biomarker-signature-studio` | `data/metadata.csv` | OpenClaw |
-| `bio-single-cell-splicing` | `scripts/bam2junc.py` | OpenClaw |
-| `bio-single-cell-splicing` | `scripts/leafcutter_ds.R` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/HG002_GRCh38_truth.vcf.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/call_variants.tfrecord.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/deepvariant_output.vcf.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/examples.tfrecord.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/exome.bam` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/exome_variants.vcf.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/gvcf.tfrecord.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/hifi_aligned.bam` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/hifi_variants.vcf.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/ont_aligned.bam` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/ont_variants.vcf.gz` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/reference.fa` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/sample.bam` | OpenClaw |
-| `bio-variant-calling-deepvariant` | `data/targets.bed` | OpenClaw |
-| `bio-workflow-management-cwl-workflows` | `data/sample1_R1.fq.gz` | OpenClaw |
-| `bio-workflow-management-cwl-workflows` | `data/sample1_R2.fq.gz` | OpenClaw |
-| `bio-workflow-management-snakemake-workflows` | `data/all_samples.txt` | OpenClaw |
-| `bio-workflow-management-snakemake-workflows` | `scripts/deseq2.R` | OpenClaw |
-| `bio-workflow-management-wdl-workflows` | `data/sample1_R1.fq.gz` | OpenClaw |
-| `bio-workflow-management-wdl-workflows` | `data/sample1_R2.fq.gz` | OpenClaw |
-| `bio-workflow-management-wdl-workflows` | `data/sample2_R1.fq.gz` | OpenClaw |
-| `bio-workflow-management-wdl-workflows` | `data/sample2_R2.fq.gz` | OpenClaw |
+| `bio-single-cell-splicing` | `scripts/bam2junc.py` | bioSkills |
+| `bio-single-cell-splicing` | `scripts/leafcutter_ds.R` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/HG002_GRCh38_truth.vcf.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/call_variants.tfrecord.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/deepvariant_output.vcf.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/examples.tfrecord.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/exome.bam` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/exome_variants.vcf.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/gvcf.tfrecord.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/hifi_aligned.bam` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/hifi_variants.vcf.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/ont_aligned.bam` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/ont_variants.vcf.gz` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/reference.fa` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/sample.bam` | bioSkills |
+| `bio-variant-calling-deepvariant` | `data/targets.bed` | bioSkills |
+| `bio-workflow-management-cwl-workflows` | `data/sample1_R1.fq.gz` | bioSkills |
+| `bio-workflow-management-cwl-workflows` | `data/sample1_R2.fq.gz` | bioSkills |
+| `bio-workflow-management-snakemake-workflows` | `data/all_samples.txt` | bioSkills |
+| `bio-workflow-management-snakemake-workflows` | `scripts/deseq2.R` | bioSkills |
+| `bio-workflow-management-wdl-workflows` | `data/sample1_R1.fq.gz` | bioSkills |
+| `bio-workflow-management-wdl-workflows` | `data/sample1_R2.fq.gz` | bioSkills |
+| `bio-workflow-management-wdl-workflows` | `data/sample2_R1.fq.gz` | bioSkills |
+| `bio-workflow-management-wdl-workflows` | `data/sample2_R2.fq.gz` | bioSkills |
 | `bioinformatics-singlecell` | `references/scvi_advanced.md` | OpenClaw |
 | `biopython-advanced` | `scripts/codon_usage.py` | aipoch |
 | `biopython-advanced` | `scripts/motif_stats.py` | aipoch |
@@ -492,6 +496,7 @@
 | `scientific-slides` | `../document-skills/pptx/scripts/thumbnail.py` | OpenClaw |
 | `scikit-learn` | `examples/index.html` | OpenClaw |
 | `search-lit` | `references/zotero_collection.json` | Aperivue |
+| `search-strategy` | `../../CONNECTORS.md` | anthropics |
 | `self-review` | `scripts/check_domain_probe_sync.py` | Aperivue |
 | `shift-handover-summarizer` | `data/shift_records.json` | aipoch |
 | `spatial-transcriptomics-mapper` | `scripts/generate_test_data.py` | aipoch |
@@ -516,20 +521,20 @@
 | `torch_geometric` | `references/layer_capabilities.md` | OpenClaw |
 | `umap-tsne-analysis` | `data/analysis_data.rda` | aipoch |
 | `umap-tsne-analysis` | `data/session_info.txt` | aipoch |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/HG002_GRCh38_truth.vcf.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/call_variants.tfrecord.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/deepvariant_output.vcf.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/examples.tfrecord.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/exome.bam` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/exome_variants.vcf.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/gvcf.tfrecord.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/hifi_aligned.bam` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/hifi_variants.vcf.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/ont_aligned.bam` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/ont_variants.vcf.gz` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/reference.fa` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/sample.bam` | OpenClaw |
-| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/targets.bed` | OpenClaw |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/HG002_GRCh38_truth.vcf.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/call_variants.tfrecord.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/deepvariant_output.vcf.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/examples.tfrecord.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/exome.bam` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/exome_variants.vcf.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/gvcf.tfrecord.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/hifi_aligned.bam` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/hifi_variants.vcf.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/ont_aligned.bam` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/ont_variants.vcf.gz` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/reference.fa` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/sample.bam` | bioSkills |
+| `variant-interpretation-acmg/bioSkills/deepvariant` | `data/targets.bed` | bioSkills |
 | `verify-refs` | `references/library.bib` | Aperivue |
 | `verify-refs` | `references/verified_references.tsv` | Aperivue |
 | `verify-refs` | `scripts/validate_project_contract.py` | Aperivue |

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vector Health — библиотека медицинских навыков для AI-агентов</title>
-<meta name="description" content="1541 медицинских и биомедицинских навыков из четырёх открытых коллекций плюс собственный пайплайн DICOM→VLM. Синхронизация с апстримами, каталог для поиска, учёт ограниченных лицензий.">
+<meta name="description" content="1541 медицинских и биомедицинских навыков из шести открытых коллекций плюс собственный пайплайн DICOM→VLM. Синхронизация с апстримами, каталог для поиска, учёт ограниченных лицензий.">
 <style>
   :root {
     --bg: #0d1117; --panel: #161b22; --line: #26303d;
@@ -60,7 +60,7 @@
 <header>
   <h1>Vector Health</h1>
   <p class="lede">
-    Библиотека медицинских и биомедицинских навыков: <b>1541 навыка</b> из четырёх
+    Библиотека медицинских и биомедицинских навыков: <b>1541 навыка</b> из шести
     открытых коллекций плюс четыре собственных. Единая структура
     <code>skills/&lt;имя&gt;/SKILL.md</code>, каталог для поиска и карта
     происхождения по каждому навыку.
@@ -72,31 +72,34 @@
   </p>
   <div class="stats">
     <div class="stat"><b>1541</b><span>навыков</span></div>
-    <div class="stat"><b>4</b><span>коллекции-источника</span></div>
+    <div class="stat"><b>6</b><span>коллекций-источников</span></div>
     <div class="stat"><b>28</b><span>вложенных навыков</span></div>
-    <div class="stat"><b>15</b><span>проверок CI</span></div>
+    <div class="stat"><b>30</b><span>проверок CI</span></div>
   </div>
 </header>
 
 <h2>Откуда навыки</h2>
 <table>
   <tr><th>Коллекция</th><th>Навыков</th><th>Фокус</th><th>Лицензия</th></tr>
-  <tr><td>OpenClaw-Medical-Skills</td><td>777</td><td>биоинформатика, геномика, клинические БД, drug discovery</td><td>MIT (в README)</td></tr>
+  <tr><td>OpenClaw-Medical-Skills</td><td>388</td><td>биоинформатика, геномика, клинические БД, drug discovery</td><td>MIT (в README)</td></tr>
   <tr><td>AIPOCH medical-research-skills</td><td>599</td><td>evidence, дизайн исследования, анализ, письмо</td><td>MIT</td></tr>
+  <tr><td>bioSkills (GPTomics)</td><td>415</td><td>выравнивание, варианты, RNA-seq, scRNA-seq, метагеномика</td><td>MIT</td></tr>
   <tr><td>openmed</td><td>74</td><td>клинический NLP, FHIR, деидентификация, HIPAA</td><td>Apache-2.0</td></tr>
   <tr><td>Aperivue medsci-skills</td><td>59</td><td>протоколы, статистика, мета-анализ, гранты</td><td>MIT</td></tr>
+  <tr><td>knowledge-work-plugins</td><td>2</td><td>поиск и синтез по источникам</td><td>Apache-2.0</td></tr>
   <tr><td>собственные</td><td>4</td><td>DICOM → vision-модель; фибрилляция предсердий; таксономия находок КТ брюшной полости; сбор анамнеза</td><td>MIT</td></tr>
 </table>
 
 <h2>Как это работает</h2>
 <pre>
-Четыре апстрима ──┐
-OpenClaw  777     │
+Шесть апстримов ──┐
+OpenClaw  384+4   │
 AIPOCH    599     ├─→ sync_upstreams.py ─→ skills/ (1541) ─→ агент читает по запросу
-openmed    74     │   идемпотентна:           │
-Aperivue   59     │   повторный запуск = 0    ├─→ build_index.py ─→ skills-index.json
-                  │                           │
-собственные 4 ────┘                           └─→ validate.py ─→ CI: числа, лицензии, ссылки
+bioSkills 391+24  │   идемпотентна:           │
+openmed    74     │   повторный запуск = 0    ├─→ build_index.py ─→ skills-index.json
+Aperivue   59     │                           │
+knowledge-work 2  │                           └─→ validate.py ─→ CI: числа, лицензии, ссылки
+собственные 4 ────┘
 </pre>
 
 <div class="grid">
@@ -132,14 +135,14 @@ python3 scripts/validate.py
 </p>
 <table>
   <tr><th>Что</th><th>Навыков</th><th>Следствие</th></tr>
-  <tr><td>Проприетарная шапка в тексте («All Rights Reserved», © MD BABU MIA — из апстрима OpenClaw)</td><td>308</td><td>считать MIT нельзя; текст запрещает копирование</td></tr>
-      <tr><td><b>Итого уникальных навыков с ограничениями</b></td><td><b>317</b></td><td>сумма по видам (308 + 9 + 2) завышена: два «Non-Commercial» — это один навык varCADD в двух местах</td></tr>
+  <tr><td>Проприетарная шапка в тексте («All Rights Reserved», © MD BABU MIA — из апстрима OpenClaw)</td><td>117</td><td>считать MIT нельзя; текст запрещает копирование</td></tr>
+      <tr><td><b>Итого уникальных навыков с ограничениями</b></td><td><b>126</b></td><td>сумма по видам (117 + 9 + 2) завышена: два «Non-Commercial» — это один навык varCADD в двух местах</td></tr>
   <tr><td>Офисные навыки Anthropic (<code>xlsx</code>, <code>pdf</code>, <code>docx</code>, <code>pptx</code>, <code>PPTX-Skill</code> и <code>-official</code>)</td><td>9</td><td>нужен ваш договор с Anthropic</td></tr>
   <tr><td><code>Non-Commercial</code></td><td>2</td><td>коммерческое использование запрещено</td></tr>
 </table>
 <div class="alert">
   Это свойство источников, а не сборки: OpenClaw заявляет MIT в README, держа
-  проприетарную шапку в 280 своих навыках. Чужие лицензионные тексты мы не
+  проприетарную шапку в 113 своих навыках. Чужие лицензионные тексты мы не
   переписываем — фиксируем факт, чтобы риск был виден до использования.
 </div>
 
