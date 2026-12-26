@@ -30,6 +30,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import http.client
 import json
 import os
@@ -59,6 +60,69 @@ def excluded_skill_names() -> set[str]:
 def is_skill_excluded(name: str) -> bool:
     return name in excluded_skill_names()
 
+def load_source_map(path: str) -> dict[str, dict[str, str]]:
+    """Карта «локальный навык → коммит и каталог апстрима» из TSV."""
+    full = path if os.path.isabs(path) else os.path.join(ROOT, path)
+    out: dict[str, dict[str, str]] = {}
+    with open(full, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            name = (row.get("local_skill") or "").strip()
+            if not name:
+                continue
+            out[name] = {
+                "commit": (row.get("upstream_commit") or "").strip(),
+                "dir": (row.get("upstream_dir") or "").strip().strip("/"),
+            }
+    return out
+
+
+def plan_mapped(label: str, cfg: dict, origin: dict[str, str]) -> dict:
+    """План для источника с картой: только навыки из карты, без новых имён.
+
+    bioSkills и anthropics лежат в апстриме под другими именами каталогов;
+    обычный plan() принял бы их за новые и добавил сотни дублей. Коммит берётся
+    из строки карты: 189 навыков bioSkills — из 76c59dd, 226 — из 432be21.
+    """
+    repo = cfg["repo"]
+    mapping = load_source_map(cfg["map"])
+    local_names = {n for n in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, n))}
+    commits = sorted({m["commit"] for m in mapping.values() if m["commit"]})
+    trees = {c: blob_map(repo, c) for c in commits}
+    sizes = {c: blob_sizes(repo, c) for c in commits}
+    update, create, delete = [], [], []
+    refs: dict[tuple[str, str], str] = {}
+    for name, meta in sorted(mapping.items()):
+        if name not in local_names or origin.get(name) != label:
+            continue
+        commit, base = meta["commit"], meta["dir"]
+        if not commit or not base:
+            continue
+        tree = trees[commit]
+        local = local_tree(name)
+        for rel, sha in sorted(local.items()):
+            up = f"{base}/{rel}"
+            if up in tree and tree[up] != sha:
+                update.append((name, rel, up, repo))
+                refs[(name, rel)] = commit
+        skill_md = os.path.join(SKILLS, name, "SKILL.md")
+        if not os.path.isfile(skill_md):
+            continue
+        body = open(skill_md, encoding="utf-8", errors="replace").read()
+        for raw_ref in refs_mod.find_refs(body):
+            rel = refs_mod.to_skill_relative(raw_ref, name) or raw_ref
+            rel = os.path.normpath(rel)
+            if rel.startswith("..") or rel.startswith("/"):
+                continue
+            if os.path.exists(os.path.join(SKILLS, name, rel)):
+                continue
+            up = f"{base}/{rel}"
+            if up not in tree or is_excluded(up) or sizes[commit].get(up, 0) > HEAVY_MAX:
+                continue
+            create.append((name, rel, up, repo))
+            refs[(name, rel)] = commit
+    return {"repo": repo, "head": cfg.get("commit"), "base": None,
+            "update": update, "create": create, "delete": delete, "refs": refs}
+
 # Дата сборки библиотеки: апстримы сравниваются с их состоянием на этот момент.
 ASSEMBLED = "2026-08-16"
 ASSEMBLED_UNTIL = "2026-08-17T00:00:00Z"
@@ -74,7 +138,8 @@ SOURCES = {
                   "commit": "76c59dd45294fb40917a18f7d04612ad868c3a47",
                   "map": "scripts/bioskills-map.tsv"},
     "anthropics": {"repo": "anthropics/knowledge-work-plugins", "roots": ["enterprise-search/skills"],
-                   "commit": "cda82fc"},
+                   "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+                   "map": "scripts/anthropics-map.tsv"},
 }
 
 HEAVY_SUFFIX = (".gz", ".tgz", ".bz2", ".xz", ".tar", ".7z")
@@ -408,6 +473,8 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     head» каждый раз возвращало одну и ту же дельту и не давало понять, применена
     ли она.
     """
+    if cfg.get("map"):
+        return plan_mapped(label, cfg, origin)
     repo, roots = cfg["repo"], cfg["roots"]
     head_ref = cfg.get("commit") or head_of(repo)
     head = blob_map(repo, head_ref)
@@ -516,6 +583,7 @@ def apply(plan_data: dict) -> tuple[int, int]:
     форка лежит в другом репозитории, и его нельзя тянуть по ref основного."""
     written = skipped = 0
     refs: dict[str, str] = {}
+    file_refs = plan_data.get("refs", {})
 
     def ref_for(repo: str) -> str:
         if repo not in refs:
@@ -523,7 +591,7 @@ def apply(plan_data: dict) -> tuple[int, int]:
         return refs[repo]
 
     for name, rel, up, repo in plan_data["update"] + plan_data["create"]:
-        data = fetch_bytes(repo, up, ref_for(repo))
+        data = fetch_bytes(repo, up, file_refs.get((name, rel)) or ref_for(repo))
         if data is None or len(data) > MAX_FILE:
             skipped += 1
             continue
@@ -683,7 +751,9 @@ def main() -> int:
             print(f"неизвестный источник «{label}»", file=sys.stderr)
             return 1
         p = plan(label, SOURCES[label], origin)
-        print(f"=== {label} ({p['repo']})  база {p['base'][:7]} → head {p['head'][:7]}")
+        base_s = p['base'][:7] if p.get('base') else 'карта'
+        head_s = p['head'][:7] if p.get('head') else 'карта'
+        print(f"=== {label} ({p['repo']})  база {base_s} → head {head_s}")
         print(f"   обновить: {len(p['update'])} | добавить: {len(p['create'])} "
               f"| удалить: {len(p['delete'])}")
         for name, rel, _up, _r in p["update"][:10]:

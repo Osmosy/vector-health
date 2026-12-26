@@ -140,6 +140,28 @@ check("исключённый навык не попадает в план си�
       all(item[0] != "drug-interaction-checker" for item in _plan["create"] + [(n, r) for n, r, _, _ in _plan["update"]]),
       str(_plan["create"][:3]))
 
+# Карта bioSkills/anthropics: только навыки из карты, новые не добавляются; повторный план — нуль.
+_origin_map = json.load(open(os.path.join(ROOT, "scripts", "upstream-origin.json"), encoding="utf-8"))["origin"]
+_saved_map = (su.blob_map, su.blob_sizes)
+try:
+    for _label in ("bioSkills", "anthropics"):
+        _mapping = su.load_source_map(su.SOURCES[_label]["map"])
+        def _fake_map(repo, ref, mapping=_mapping):
+            tree = {"extra/new-skill/SKILL.md": "deadbeef"}
+            for _name, _meta in mapping.items():
+                if _meta["commit"] == ref:
+                    for _rel, _sha in su.local_tree(_name).items():
+                        tree[f"{_meta['dir']}/{_rel}"] = _sha
+            return tree
+        su.blob_map = _fake_map
+        su.blob_sizes = lambda repo, ref, fm=_fake_map: {p: 0 for p in fm(repo, ref)}
+        _mp = su.plan(_label, su.SOURCES[_label], _origin_map)
+        check(f"{_label}: план не добавляет новые навыки", _mp["create"] == [], str(_mp["create"][:3]))
+        check(f"{_label}: повторный план даёт ноль изменений",
+              _mp["update"] == [] and _mp["delete"] == [], f"{len(_mp['update'])}/{len(_mp['delete'])}")
+finally:
+    su.blob_map, su.blob_sizes = _saved_map
+
 print("\n=== 6. Карта происхождения: полна и без выдуманных источников ===")
 origin = json.load(open(os.path.join(ROOT, "scripts", "upstream-origin.json"), encoding="utf-8"))["origin"]
 known = set(su.SOURCES) | {"own"}
