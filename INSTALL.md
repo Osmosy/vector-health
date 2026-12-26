@@ -175,6 +175,33 @@ MIT репозитория покрывает **собственный вкла�
 
 **Оговорка о 117 навыках с проприетарной шапкой.** Из них у **86** нет кода — это только инструкции; **65** из этих 86 ссылаются на скрипты, которых в навыке нет. **23** указывают MIT в поле `license`, но шапка прямо запрещает копирование: до ответа автора считать MIT подтверждённым нельзя. Черновик вопроса автору — `docs/issues/author-license-question.md` (не отправлялся).
 
+## ClawBio для десяти навыков
+
+Десять навыков импортируют библиотеку `clawbio`: `bio-orchestrator`, `claw-ancestry-pca`, `clinpgx`, `equity-scorer`, `genome-compare`, `gwas-lookup`, `gwas-prs`, `pharmgx-reporter`, `profile-report`, `scrna-orchestrator`. Она не входит в репозиторий; ставится из [ClawBio/ClawBio](https://github.com/ClawBio/ClawBio) (MIT, © Manuel Corpas) на закреплённом коммите `42b83cff`:
+
+```bash
+uv venv ~/.venvs/clawbio --python 3.12
+. ~/.venvs/clawbio/bin/activate
+uv pip install "git+https://github.com/ClawBio/ClawBio@42b83cff"
+```
+
+Проверка на синтетических демо-данных (команды из каталога ClawBio):
+
+| Навык | Команда | Статус |
+|---|---|---|
+| `bio-orchestrator` | `python clawbio.py run bio-orchestrator` | не работает через CLI: нет `--demo`, нужен агентский запуск по `SKILL.md` |
+| `claw-ancestry-pca` | `python clawbio.py run claw-ancestry-pca --demo` | работает |
+| `clinpgx` | `python clawbio.py run clinpgx --demo` | работает |
+| `equity-scorer` | `python clawbio.py run equity --demo` | работает |
+| `genome-compare` | `python clawbio.py run compare --demo` | работает |
+| `gwas-lookup` | `python clawbio.py run gwas --demo` | работает |
+| `gwas-prs` | `python clawbio.py run prs --demo` | работает |
+| `pharmgx-reporter` | `python clawbio.py run pharmgx --demo` | работает, но см. предупреждение ниже |
+| `profile-report` | `python clawbio.py run profile --demo` | работает |
+| `scrna-orchestrator` | `python clawbio.py run scrna --demo` | не работает: `ModuleNotFoundError: scanpy` (нужен `pip install scanpy anndata`) |
+
+**Предупреждение для `pharmgx-reporter`.** Если часть позиций не прочитана, он всё равно пишет `*1/*1 (2/4 SNPs tested)`. Это не доказывает нормальный вариант. Для генома используйте навык `pharmacogenomics` из vector-gene.
+
 ## Где что менять
 
 - Навыки — `skills/` **только через** `scripts/sync_upstreams.py`. Правка
