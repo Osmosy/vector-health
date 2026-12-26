@@ -1,6 +1,6 @@
 # Что проверить повторно (для внешней проверки)
 
-Коммит: `1d5b777`. Хеши ниже — sha256 файлов в этом коммите: если присланный архив совпадает по ним, значит он не из кеша.
+Коммит: `39dfe45`. Хеши ниже — sha256 файлов в этом коммите: если присланный архив совпадает по ним, значит он не из кеша.
 
 ## Файлы
 
@@ -20,7 +20,7 @@
 | `docs/broken-refs.md` | 49764 | `687bcfd4eca26519…` |
 | `docs/tree-digest.json` | 513768 | `561883127f02be4d…` |
 | `docs/trials-verified.json` | 4828 | `e2d97fbf98b97664…` |
-| `tests/test_scripts.py` | 63510 | `cabd17b1ec0cb4b7…` |
+| `tests/test_scripts.py` | 63959 | `c578b64a021652d8…` |
 | `tests/mutation_check.py` | 12660 | `bc5730d8cc8f00b2…` |
 | `tests/run_offline.py` | 2826 | `0650da41909a0490…` |
 | `skills/atrial-fibrillation-treatment/SKILL.md` | 13021 | `a3369865c38266d0…` |
