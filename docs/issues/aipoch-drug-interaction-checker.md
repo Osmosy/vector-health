@@ -1,4 +1,6 @@
-# Draft issue for aipoch/medical-research-skills
+# Issue for aipoch/medical-research-skills
+
+**Sent:** 2026-12-27 — https://github.com/aipoch/medical-research-skills/issues/36
 
 **Title:** `drug-interaction-checker`: unknown drug returns «No known interactions found»; dangerous combinations are missed
 

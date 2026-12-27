@@ -76,6 +76,33 @@ def load_source_map(path: str) -> dict[str, dict[str, str]]:
     return out
 
 
+def local_skill_names() -> set[str]:
+    """Все каталоги с SKILL.md, включая вложенные (путь относительно skills/)."""
+    out: set[str] = set()
+    for root, dirs, files in os.walk(SKILLS):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        if "SKILL.md" in files or "SKILL.MD" in files:
+            out.add(os.path.relpath(root, SKILLS).replace(os.sep, "/"))
+    return out
+
+
+def nested_foreign(name: str, rel: str, origin: dict[str, str], label: str) -> bool:
+    """Файл лежит внутри вложенного навыка с другим источником.
+
+    Контейнеры OpenClaw (`spatial-transcriptomics-analysis`,
+    `variant-interpretation-acmg`) несут внутри копии 24 навыков bioSkills.
+    Их нельзя обновлять как файлы контейнера: вместе с ними вернутся
+    проприетарные шапки.
+    """
+    path = f"{name}/{rel}".replace(os.sep, "/")
+    parts = path.split("/")
+    for i in range(2, len(parts) + 1):
+        owner = origin.get("/".join(parts[:i]))
+        if owner is not None and owner != label:
+            return True
+    return False
+
+
 def plan_mapped(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     """План для источника с картой: только навыки из карты, без новых имён.
 
@@ -85,7 +112,7 @@ def plan_mapped(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     """
     repo = cfg["repo"]
     mapping = load_source_map(cfg["map"])
-    local_names = {n for n in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, n))}
+    local_names = local_skill_names()
     commits = sorted({m["commit"] for m in mapping.values() if m["commit"]})
     trees = {c: blob_map(repo, c) for c in commits}
     sizes = {c: blob_sizes(repo, c) for c in commits}
@@ -516,6 +543,8 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     for name in owned:
         local = local_tree(name)
         for rel, sha in sorted(local.items()):
+            if nested_foreign(name, rel, origin, label):
+                continue
             up = upstream_of(name, rel, index, roots, local_sha=sha, shas=head)
             if up is None or is_excluded(up):
                 continue
@@ -559,6 +588,8 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     base_index = index_by_skill(set(base), local_names)
     for name in owned:
         for rel in local_tree(name):
+            if nested_foreign(name, rel, origin, label):
+                continue
             if upstream_of(name, rel, index, roots) is None and \
                     upstream_of(name, rel, base_index, roots) is not None:
                 delete.append((name, rel))
@@ -573,6 +604,8 @@ def plan(label: str, cfg: dict, origin: dict[str, str]) -> dict:
     other_trees, other_sizes = all_heads()
     for name in owned:
         for rel, up, up_repo in fork_files(name, other_trees, other_sizes, origin, label):
+            if nested_foreign(name, rel, origin, label):
+                continue
             create.append((name, rel, up, up_repo))
     return {"repo": repo, "head": head_ref, "base": base_ref,
             "update": update, "create": create, "delete": delete}

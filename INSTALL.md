@@ -185,20 +185,20 @@ uv venv ~/.venvs/clawbio --python 3.12
 uv pip install "git+https://github.com/ClawBio/ClawBio@42b83cff"
 ```
 
-Проверка на синтетических демо-данных (команды из каталога ClawBio):
+Таблица ниже — проверка **наших копий** из `skills/` (не навыков из репозитория ClawBio) в окружении `~/.venvs/clawbio`:
 
 | Навык | Команда | Статус |
 |---|---|---|
-| `bio-orchestrator` | `python clawbio.py run bio-orchestrator` | не работает через CLI: нет `--demo`, нужен агентский запуск по `SKILL.md` |
-| `claw-ancestry-pca` | `python clawbio.py run claw-ancestry-pca --demo` | работает |
-| `clinpgx` | `python clawbio.py run clinpgx --demo` | работает |
-| `equity-scorer` | `python clawbio.py run equity --demo` | работает |
-| `genome-compare` | `python clawbio.py run compare --demo` | работает |
-| `gwas-lookup` | `python clawbio.py run gwas --demo` | работает |
-| `gwas-prs` | `python clawbio.py run prs --demo` | работает |
-| `pharmgx-reporter` | `python clawbio.py run pharmgx --demo` | работает, но см. предупреждение ниже |
-| `profile-report` | `python clawbio.py run profile --demo` | работает |
-| `scrna-orchestrator` | `python clawbio.py run scrna --demo` | не работает: `ModuleNotFoundError: scanpy` (нужен `pip install scanpy anndata`) |
+| `bio-orchestrator` | `python3 skills/bio-orchestrator/orchestrator.py --input <файл>` | работает: маршрутизация по синтетическому VCF, навык определён |
+| `claw-ancestry-pca` | `python3 skills/claw-ancestry-pca/ancestry_pca.py --input <синтетический.vcf> --pop-map <pops.csv> --output <dir>` | работает; `--demo` не работает: в копии нет `examples/demo_populations.vcf` |
+| `clinpgx` | `python3 skills/clinpgx/clinpgx.py --demo --output <dir>` | работает |
+| `equity-scorer` | `python3 skills/equity-scorer/equity_scorer.py --input <синтетический.vcf> --output <dir>` | работает |
+| `genome-compare` | `python3 skills/genome-compare/genome_compare.py --input <23andme.txt> --output <dir>` | не работает: нет `skills/genome-compare/data/george_church_23andme.txt.gz` |
+| `gwas-lookup` | `python3 skills/gwas-lookup/gwas_lookup.py --demo --output <dir>` | работает |
+| `gwas-prs` | `python3 skills/gwas-prs/gwas_prs.py --demo --output <dir>` | работает |
+| `pharmgx-reporter` | `python3 skills/pharmgx-reporter/pharmgx_reporter.py --input skills/pharmgx-reporter/demo_patient.txt --output <dir>` | работает, но см. предупреждение ниже |
+| `profile-report` | `python3 skills/profile-report/profile_report.py --demo --output <dir>` | работает |
+| `scrna-orchestrator` | `python3 skills/scrna-orchestrator/scrna_orchestrator.py --demo --output <dir>` | не работает: `ModuleNotFoundError: scanpy` (нужен `pip install scanpy anndata`) |
 
 **Предупреждение для `pharmgx-reporter`.** Если часть позиций не прочитана, он всё равно пишет `*1/*1 (2/4 SNPs tested)`. Это не доказывает нормальный вариант. Для генома используйте навык `pharmacogenomics` из vector-gene.
 
