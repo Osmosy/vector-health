@@ -162,6 +162,49 @@ try:
 finally:
     su.blob_map, su.blob_sizes = _saved_map
 
+# 1. plan_mapped видит вложенный навык из карты (а не только верхние каталоги).
+_m = su.load_source_map(su.SOURCES["bioSkills"]["map"])
+_nested = "spatial-transcriptomics-analysis/bioSkills/image-analysis"
+_saved_map2 = (su.blob_map, su.blob_sizes)
+try:
+    def _fake_map2(repo, ref):
+        tree = {}
+        for _name, _meta in _m.items():
+            if _meta["commit"] != ref:
+                continue
+            for _rel, _sha in su.local_tree(_name).items():
+                tree[f"{_meta['dir']}/{_rel}"] = _sha
+        _meta = _m[_nested]
+        tree[f"{_meta['dir']}/SKILL.md"] = "changed"
+        return tree
+    su.blob_map = _fake_map2
+    su.blob_sizes = lambda repo, ref: {p: 0 for p in _fake_map2(repo, ref)}
+    _pm = su.plan("bioSkills", su.SOURCES["bioSkills"], _origin_map)
+    check("plan_mapped видит вложенный путь из карты",
+          any(item[0] == _nested for item in _pm["update"]), str(_pm["update"][:3]))
+finally:
+    su.blob_map, su.blob_sizes = _saved_map2
+
+# 2. plan() для OpenClaw не обновляет файлы внутри вложенного навыка чужого источника.
+_nested = "spatial-transcriptomics-analysis/bioSkills/image-analysis"
+_container = "spatial-transcriptomics-analysis"
+_saved = (su.blob_map, su.blob_sizes, su.head_of, su.assembled_ref, su.all_heads, su.local_tree)
+try:
+    su.head_of = lambda repo: "fakehead"
+    su.assembled_ref = lambda repo: "fakebase"
+    su.blob_map = lambda repo, ref: {"skills/" + _nested + "/SKILL.md": "upstream"} if ref == "fakehead" else {}
+    su.blob_sizes = lambda repo, ref: {"skills/" + _nested + "/SKILL.md": 1}
+    su.all_heads = lambda: ({}, {})
+    def _fake_local(name):
+        return {"bioSkills/image-analysis/SKILL.md": "local"} if name == _container else {}
+    su.local_tree = _fake_local
+    _po = su.plan("OpenClaw", su.SOURCES["OpenClaw"], _origin_map)
+    check("plan() пропускает вложенный навык чужого источника",
+          not any(_container + "/bioSkills/" in item[1] for item in _po["update"] + _po["create"]),
+          str((_po["update"] + _po["create"])[:3]))
+finally:
+    (su.blob_map, su.blob_sizes, su.head_of, su.assembled_ref, su.all_heads, su.local_tree) = _saved
+
 print("\n=== 6. Карта происхождения: полна и без выдуманных источников ===")
 origin = json.load(open(os.path.join(ROOT, "scripts", "upstream-origin.json"), encoding="utf-8"))["origin"]
 known = set(su.SOURCES) | {"own"}
